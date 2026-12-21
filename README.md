@@ -1,6 +1,6 @@
-# SentimentChord v9.0 — Pro Phrase-to-Harmony Workstation
+# SentimentChord v25.1 — Semantic Explorer & Quad-App Psych Session
 
-![SentimentChord v9.0 workstation: lyrics on the left, cadence architect and studio engine on the right](screenshot.png)
+![SentimentChord v25.1 workstation: lyrics on the left, cadence architect and studio engine on the right](screenshot.png)
 
 **Live demo:** https://agenticocho.github.io/sentiment-chord/
 
@@ -430,14 +430,14 @@ Tailwind CSS (styling), Three.js (the 3D Observatory), and Google Fonts (Inter /
 
 ## Notes & requirements
 
-- **One file.** `index.html` (about 11 MB) contains the entire app, including 48 embedded audio
+- **One file.** `index.html` (about 12 MB) contains the entire app, including 76 embedded audio
   samples. There is no build step and no server code.
 - **Sound needs a real click.** Browsers block audio until you interact; press **Play** yourself.
   Headless/automated playback stays silent by design.
 - **Web MIDI** works only in Chromium-based browsers with a connected device; importing `.mid` files
   works anywhere.
 - The app validates its own theory maths: open the **Verification Suite** (bottom-right) and run all
-  44 tests before performing anything.
+  320 tests before performing anything.
 
 ## Licence
 
