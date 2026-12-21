@@ -24,7 +24,7 @@ lifting: it analyses, suggests, plays, and even checks its own maths.
   - [3. Word-to-chord chips — every important word gets a chord](#3-word-to-chord-chips--every-important-word-gets-a-chord)
   - [4. Harmonic Affect Sculptor — nudging the mood by hand](#4-harmonic-affect-sculptor--nudging-the-mood-by-hand)
   - [5. One-tap semantic word seeds — instant mood shortcuts](#5-one-tap-semantic-word-seeds--instant-mood-shortcuts)
-  - [6. 135-Progression Semantic Explorer — a library of chord journeys](#6-135-progression-semantic-explorer--a-library-of-chord-journeys)
+  - [6. 428-Progression Semantic Explorer — a library of chord journeys](#6-428-progression-semantic-explorer--a-library-of-chord-journeys)
   - [7. Emotional Cadence Architect & Lead Sheet — seeing the music](#7-emotional-cadence-architect--lead-sheet--seeing-the-music)
   - [8. The four chord slot cards — your progression, up close](#8-the-four-chord-slot-cards--your-progression-up-close)
   - [9. 19-Instrument Studio Engine — choosing how it sounds](#9-19-instrument-studio-engine--choosing-how-it-sounds)
@@ -33,6 +33,9 @@ lifting: it analyses, suggests, plays, and even checks its own maths.
   - [12. Optional 3-View Synesthetic Observatory — the feeling, as a picture](#12-optional-3-view-synesthetic-observatory--the-feeling-as-a-picture)
   - [13. Top-bar controls — Mirror, Drone, tuning, fullscreen](#13-top-bar-controls--mirror-drone-tuning-fullscreen)
   - [14. Verification Suite — the app tests itself](#14-verification-suite--the-app-tests-itself)
+  - [15. Song Arrangement — a 4-section structure](#15-song-arrangement--a-4-section-structure)
+  - [16. Quad-App Live Bridge & Session](#16-quad-app-live-bridge--session)
+  - [17. Psych Session / Tri-App Psych Bridge](#17-psych-session--tri-app-psych-bridge)
 - [A worked example, start to finish](#a-worked-example-start-to-finish)
 - [Music words, translated](#music-words-translated)
 - [Running it locally](#running-it-locally)
@@ -49,7 +52,7 @@ lifting: it analyses, suggests, plays, and even checks its own maths.
    *"The autumn rain falls quietly across the empty street, a lonely shadow of a fading memory."*
 3. Click the big cyan **Analyse & Construct Chords** button.
 4. Click the green **Play** button and listen. That's it — you now have chords that match your words.
-5. Want to keep going? Pick a different journey in the **135-Progression Semantic Explorer**, tweak
+5. Want to keep going? Pick a different journey in the **428-Progression Semantic Explorer**, tweak
    the mood with the sliders, change the instrument, and press Play again.
 
 Everything below explains what each part of the screen does, in the order you meet it.
@@ -66,7 +69,7 @@ The app works in four steps:
 
 1. **Read the feeling.** It scores your text on three feelings-scale dials (bright↔sad, calm↔intense,
    weak↔powerful) — no music knowledge needed.
-2. **Pick chords that fit.** It matches those scores against a library of 135 known chord progressions
+2. **Pick chords that fit.** It matches those scores against a library of 428 known chord progressions
    (the patterns behind countless songs) and ranks them by how well they fit.
 3. **Show you the result.** Your words are laid over the chords like a real lead sheet, and two graphs
    show you how bright and how tense the music is bar by bar.
@@ -175,11 +178,13 @@ Clicking one *appends that word to your text* and re-analyses, nudging the feeli
 rewriting your lyric. It is the quickest way to answer “what if this felt more dreamy / more furious?”
 The **+ Append** toggle chooses whether seeds add to your text or replace it.
 
-### 6. 135-Progression Semantic Explorer — a library of chord journeys
+### 6. 428-Progression Semantic Explorer — a library of chord journeys
 
 Bottom-left card. A **progression** is a short sequence of chords — the backbone of a song section.
-The app ships with **135 of them**, each named and rated by how well it matches your text's feelings
-(the percentage at the right).
+The app ships with **428 of them** (up from 135 in v9), each named and rated by how well it matches
+your text's feelings (the percentage at the right). The explorer is backed by a **Semantic Explorer
+Studio** — synonym expansion plus a GEMS-9 keyword layer — so it can match a mood even when your
+words use different phrasing.
 
 - **Search box**: type a mood or style (“jazz”, “dark”, “lydian”) to filter the library.
 - **Mood filter**: lock the library to one family — Joy, Sadness, Anger, Fear, Romance, Hope, Awe,
@@ -348,10 +353,62 @@ The buttons across the very top:
 
 ### 14. Verification Suite — the app tests itself
 
-Tucked at the very bottom-right: **Verification Suite (44 Tests)** with a Run button. It checks the
+Tucked at the very bottom-right: **Verification Suite (320 Tests)** with a Run button. It checks the
 app's own music maths — voice-leading distances, interval ratios, tuning behaviour — against strict
-theoretical rules and reports a pass/fail tally (e.g. `44/44 PASS`). You never *need* it, but if you
+theoretical rules and reports a pass/fail tally (e.g. `320/320 PASS`). You never *need* it, but if you
 are handing a lead sheet to anyone, running it first means the theory backs you up.
+
+---
+
+### 15. Song Arrangement — a 4-section structure
+
+v25.0 added a **4-Section Song Arrangement Engine** on top of the single-progression view: instead of
+one short journey, you lay out a full little song with a structure you control. The header reads
+something like **4 Sections · 16 Bars · 64 Beats · 0:53 · Key: C** — four sections, 16 bars each,
+64 beats total, and the resulting length in time.
+
+- **4 sections** — the classic pop shape (e.g. verse → chorus → verse → chorus), or whatever arc you
+  want. Each section gets its own chord progression drawn from the 428-progression library.
+- **16 bars per section** — how long each section runs before it moves on. More bars = a longer,
+  more developed section.
+- **64 beats** — the total length (4 sections × 16 bars). This drives the playback length and the
+  exported .WAV/.MID.
+- **Key** — the home key for the whole arrangement (shown as e.g. C), so every section stays
+  harmonically related.
+
+It is the natural next step from Module 8: you build the four chords, then arrange them into a
+song-shaped form rather than hearing a single pass.
+
+---
+
+### 16. Quad-App Live Bridge & Session
+
+v25.1's headline addition: a **live bridge** that connects SentimentChord to other running apps and
+sessions. The top badge reads **SEMANTIC EXPLORER & QUAD BRIDGE**, and the bridge panel shows a live
+status dot plus the connected sessions, e.g.:
+
+> Quad-App Live Bridge & Session — Agent Radio · SONIC · CHROMA · psych-session-v1
+
+Think of it as a shared nervous system: SentimentChord can hand a feeling or a chord idea to another
+app (or receive one), so a session can move between tools instead of being trapped in one window.
+The **"Quad"** refers to the four-way bridge surface; the **Session** part is the live, back-and-forth
+connection (it pulses when a link is active, and sits still when it isn't).
+
+Practical upshot: you can compose in SentimentChord, pass the result into a playback/visual app, and
+keep the feeling live across the session rather than re-analyzing from scratch each time.
+
+---
+
+### 17. Psych Session / Tri-App Psych Bridge
+
+Alongside the Quad bridge, v25.0 added a **psych-session** path — a bridge built for
+psychology/therapy-style sessions (the `psych-session-v1` endpoint you see in the Quad bridge). Where
+the general Quad bridge moves chords and feelings between apps, the **Tri-App Psych Bridge** is the
+three-app variant tuned for that use case: it wires up three connected apps around a shared
+emotional/psychological read of the text, so the session stays consistent across all three.
+
+It sits alongside the Quad bridge as a specialized mode — use the general bridge for multi-app
+composition, the psych bridge when the session is explicitly about the emotional/psychological arc.
 
 ---
 
