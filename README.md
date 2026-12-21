@@ -387,12 +387,15 @@ v25.1's headline addition: a **live bridge** that connects SentimentChord to oth
 sessions. The top badge reads **SEMANTIC EXPLORER & QUAD BRIDGE**, and the bridge panel shows a live
 status dot plus the connected sessions, e.g.:
 
-> Quad-App Live Bridge & Session — Agent Radio · SONIC · CHROMA · psych-session-v1
+> Quad-App Live Bridge & Session — Agent Radio v18.2 · SONIC · CHROMA · psych-session-v1
 
 Think of it as a shared nervous system: SentimentChord can hand a feeling or a chord idea to another
 app (or receive one), so a session can move between tools instead of being trapped in one window.
-The **"Quad"** refers to the four-way bridge surface; the **Session** part is the live, back-and-forth
-connection (it pulses when a link is active, and sits still when it isn't).
+The **Agent Radio v18.2** build (`agent_radio-v18.2.html`) is the primary peer — its
+`sentimentchord_bridge_v1` chord stream stays fully compatible, and it also speaks `psych-bridge-v1`,
+`chroma_psych_bridge_v1`, `psych-session-v1`, and the `#sc24=` patch alias. The **"Quad"** refers to
+the four-way bridge surface; the **Session** part is the live, back-and-forth connection (it pulses
+when a link is active, and sits still when it isn't).
 
 Practical upshot: you can compose in SentimentChord, pass the result into a playback/visual app, and
 keep the feeling live across the session rather than re-analyzing from scratch each time.
