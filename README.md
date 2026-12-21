@@ -415,6 +415,23 @@ composition, the psych bridge when the session is explicitly about the emotional
 
 ---
 
+## Related labs (referenced & related)
+
+Two companion single-file builds share this `psych-session-v1` / bridge contract and are hosted
+here as standalone artifacts — the "music / Agent Radio related" group (distinct from the percussion
+modules in `percussion-labs`, and unrelated to the Rainbow kids apps):
+
+- **`sonic-psych-lab-v13.1.html`** — SONIC-PSYCH LAB v13.1: Quad-App psych-session-v1 parity,
+  dual-channel live bridge, and Agent Radio v18.2 forensics (1,022,866 B).
+- **`chroma-psych-lab-v13.1.html`** — CHROMA-PSYCH LAB v13.1: Quad-App psych-session-v1 parity,
+  dual-channel bridge, and Solar Skyspace sync (908,330 B). The one color module, still
+  Agent-Radio and music-psych related.
+
+Both are self-contained (no CDNs, no embedded audio) and speak the same channels as v25.1, so they
+can be bridged in alongside this build.
+
+---
+
 ## A worked example, start to finish
 
 Using the default line — *"The autumn rain falls quietly across the empty street, a lonely shadow of
