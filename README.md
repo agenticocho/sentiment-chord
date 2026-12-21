@@ -419,7 +419,7 @@ composition, the psych bridge when the session is explicitly about the emotional
 
 Two companion single-file builds share this `psych-session-v1` / bridge contract and are hosted
 here as standalone artifacts — the "music / Agent Radio related" group (distinct from the percussion
-modules in `percussion-labs`, and unrelated to the Rainbow kids apps):
+modules in `percussion-labs`):
 
 - **[sonic-psych-lab-v13.1.html](https://agenticocho.github.io/sentiment-chord/sonic-psych-lab-v13.1.html)** — SONIC-PSYCH LAB v13.1: Quad-App psych-session-v1 parity,
   dual-channel live bridge, and Agent Radio v18.2 forensics (1,022,866 B).
