@@ -519,3 +519,75 @@ Tailwind CSS (styling), Three.js (the 3D Observatory), and Google Fonts (Inter /
 ## Licence
 
 MIT — see [LICENSE](LICENSE). Use it, remix it, ship it; attribution appreciated, not required.
+
+
+---
+
+## v26.0 — what changed
+
+v26.0 adds a mastering and metrology engine, a mix critic, per-section tempo ramps, and a
+reverse-affect analysis upgrade, while keeping the single-file, zero-build, `file://`-safe
+architecture, the 19 instrument banks, 428 progressions, 6,394 GoEmotions words, 56 Jamendo VA
+tags and the quad-app `psych-session-v1` bridge intact.
+
+### Mastering and loudness (Module 7 export)
+
+`SC_MasterEngine` measures the rendered stereo Float32 PCM before `.WAV` encoding, using
+ITU-R BS.1770-4 integrated loudness, 4× oversampled true peak, PLR, LRA and a clipped-sample count.
+
+| Profile | Target LUFS | True-peak ceiling | Character |
+| --- | --- | --- | --- |
+| `raw` | bypass | — | bit-exact parity with v25.1 renders |
+| `streaming` | -14.0 | -1.0 dBTP | gentle 2:1 glue, 80 Hz / 10 kHz tilt |
+| `club_dj` | -9.2 | -1.0 dBTP | punchy glue, controlled low-end tightening |
+| `film_score` | -18.0 | -1.5 dBTP | wide dynamic-range preservation |
+
+A QA badge reads `SHIP | POLISH | FIX` from true peak against its ceiling, the clipped count, and
+the ±1.0 LU target tolerance. `Stems .ZIP` exports stay strictly raw and pre-master, so the raw
+stems and the mastered stereo bounce remain cleanly separated.
+
+### AI Ears mix critic
+
+`SC_runMixCritic` returns a `MixCriticReport` (`overall_score` 0–100, a `SHIP | POLISH | FIX`
+verdict, the checks that fired, and suggested patches) across six checks: silent-track guard,
+dead-gap guard, low-interval-limit mud, Bark vocal masking, sensory roughness / voice-leading leaps,
+and headroom with sub clarity. Patches are undoable and a strict no-op filter guarantees no patch
+is emitted where `suggested === current`. A compact pill plus collapsible drawer offers one-click
+self-heal, which re-scores immediately and stays safe through the existing undo/redo history.
+
+### Tempo map, transitions and sub-ducking
+
+Each of the four arrangement sections can carry a `sectionBpm` override and a `rampCurve` of
+`step`, `linear` or `scurve`, defaulting to the global BPM when unedited. `barToSec` /
+`localBpmAt` drive live Tone.js playback, offline rendering and Type-1 `.MID` `0xFF 0x51` tempo
+meta-events, so a DAW inherits the ramps. Deterministic seam transitions (`riser`, `tape_brake`,
+`drum_fill_lift`) attach to section boundaries, and a `<120 Hz` kick-to-bass sub-duck
+(15 ms attack / 110 ms release, up to 2.5 dB) engages when percussion and bass are both active,
+bypassed in dry stem exports.
+
+### Reverse Affect v3
+
+Import analysis gains a multi-hypothesis tempo-ratio disambiguator (0.5× / 0.75× / 1.0× / 1.333× /
+2.0× with a `ratio_ambiguity_flag` and one-click snap), a rolling 8-bar modal scorer for Major,
+Natural Minor, Dorian and Mixolydian with mid-song modulation detection and Camelot output, and a
+low-band NMS / octave-fold dedup before Viterbi chord decoding.
+
+### Camelot, mashups, Moeller
+
+The modulation bridge offers `Fuzzy` (strict ±1 Camelot / relative major-minor) versus `Bold`
+(+2 energy / +7 harmonic lift) targeting, and the Song Vault gains a "Mine Mashup Pairs" tab scoring
+cross-pairs on tempo lock, modal harmony, lyric-anchor overlap and affect contrast, with
+`Resonant` versus `Ironic Clash` modes and a one-click "Load Pair as Verse + Chorus".
+Percussion gains a Moeller Down/Tap/Up accent contour with ghost snares and an optional auto seam-fill
+that builds a one-bar turnaround into higher-arousal sections.
+
+### Patching and verification
+
+`#sc26=` serialises `masterPreset`, `sectionTempoMap`, `seamTransitions`, `subDuck`,
+`camelotRiskMode` and `moellerFills`, and decodes all prior `#sc25=` through `#sc12=` links cleanly.
+
+The verification suite now runs **352 tests**, extended from 320 by 32 new ones covering the
+metering engine and its four profiles, the six-check critic and self-heal, the tempo map and
+sub-duck, Reverse Affect v3, Camelot and the mashup miner, Moeller and seam fills, the `#sc26=`
+round-trip and legacy-hash compatibility, UI mounting, and export provenance. It was run headless
+in Chromium against the deployed build: **352/352 PASS, no console errors.**
