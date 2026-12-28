@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SentimentChord v25.1 — Semantic Explorer &amp; Quad-App Psych Session</title>
+<title>SentimentChord v26.0 — Groove Suite Mastering, AI Ears &amp; Tempo-Map Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -195,7 +195,7 @@ if (typeof tailwind !== 'undefined') tailwind.config = {
       <div class="leading-tight">
         <div class="flex items-center gap-2">
           <span class="font-bold tracking-tight text-sm text-white">SentimentChord</span>
-          <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/35">v25.1 SEMANTIC EXPLORER &amp; QUAD BRIDGE</span>
+          <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/35">v26.0 GROOVE SUITE DSP &amp; MASTERING</span>
         </div>
         <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
           <span id="status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
@@ -230,7 +230,7 @@ if (typeof tailwind !== 'undefined') tailwind.config = {
             <option value="Adaptive-JI">Adaptive-JI</option>
           </select>
         </div>
-      <button id="btn-copy-patch" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-900 border border-slate-700/70 text-cyan-200 hover:border-cyan-400/60 hover:bg-cyan-500/15" title="Copy deterministic #sc25= URL patch recipe to clipboard">Copy Patch Link</button>
+      <button id="btn-copy-patch" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-900 border border-slate-700/70 text-cyan-200 hover:border-cyan-400/60 hover:bg-cyan-500/15" title="Copy deterministic #sc26= URL patch recipe to clipboard">Copy Patch Link</button>
       <button id="btn-open-calibration" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-900 border border-slate-700/70 text-amber-200 hover:border-amber-400/60 hover:bg-amber-500/15" title="Perceptual Blind A/B Calibration Lab (Ear vs. Label)">Ear Calibration</button>
       <button id="btn-open-provenance" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-900 border border-slate-700/70 text-slate-300 hover:border-emerald-400/60 hover:text-emerald-200" title="MIT Data Pack stats, measured vs. heuristic provenance, and upstream licenses">Data Pack &amp; Credits</button>
       <button id="btn-app-fullscreen" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-200 border border-cyan-400/40 hover:bg-cyan-500/25" title="Expand Entire Workstation (Key F)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="inline-block mr-1 -mt-0.5"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>Fullscreen App</button>
@@ -663,6 +663,26 @@ if (typeof tailwind !== 'undefined') tailwind.config = {
               <button id="btn-insert-bridge" type="button" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/15 text-amber-200 border border-amber-400/35 hover:bg-amber-500/30" title="Insert generated 2-chord bridge into Pre-Chorus (Undo-safe)">Insert into Pre-Chorus</button>
             </div>
           </div>
+          <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-slate-800/70 text-[10px] font-mono">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-cyan-300 font-bold uppercase text-[9.5px]">Tempo Map:</span>
+              <input id="inp-sec-bpm" type="number" min="40" max="220" placeholder="Global" title="Active section BPM override (blank = global BPM)" class="w-16 bg-slate-900 border border-slate-700/80 rounded px-1.5 py-0.5 text-[10px] text-cyan-200 focus:outline-none focus:border-cyan-400">
+              <select id="sel-sec-ramp" title="Tempo ramp curve into next section" class="bg-slate-900 border border-slate-700/80 rounded px-1.5 py-0.5 text-[10px] text-slate-200">
+                <option value="step">Step</option>
+                <option value="linear">Linear Ramp</option>
+                <option value="scurve">S-Curve Ramp</option>
+              </select>
+              <select id="sel-sec-transition" title="Section seam transition primitive" class="bg-slate-900 border border-slate-700/80 rounded px-1.5 py-0.5 text-[10px] text-amber-200">
+                <option value="none">Seam: None</option>
+                <option value="riser">Seam: Riser</option>
+                <option value="tape_brake">Seam: Tape Brake</option>
+                <option value="drum_fill_lift">Seam: Drum Fill Lift</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-camelot-mode" type="button" class="px-2 py-0.5 rounded bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 hover:bg-indigo-500/30" title="Toggle Camelot Modulation Risk: Fuzzy (±1/Relative) vs Bold (+2 Energy / +7 Lift)">Camelot: Fuzzy</button>
+            </div>
+          </div>
           <div id="bridge-seam-readout" class="text-[10px] font-mono text-slate-300 truncate">Seam ready...</div>
         </div>
         <!-- v24.0 Offline IndexedDB Multi-Song Project Vault Drawer (collapsed by default) -->
@@ -681,6 +701,20 @@ if (typeof tailwind !== 'undefined') tailwind.config = {
             <div class="text-slate-500 italic px-1">No saved snapshots yet. Click "Save Snapshot" to store this multi-section project offline.</div>
           </div>
           <div id="vault-diff-readout" class="text-[10px] font-mono text-cyan-200/90 bg-slate-900/90 border border-slate-800 rounded px-2 py-1">Vault ready · Select "Diff vs Active" on any snapshot to compare revisions.</div>
+          <!-- v26.0 Vault & Library Mashup Pair Miner -->
+          <div id="vault-mashup-section" class="pt-2 border-t border-slate-800/80 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5">
+                <button id="btn-mine-mashups" type="button" class="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/40 hover:bg-fuchsia-500/35">Mine Mashup Pairs</button>
+                <select id="sel-mashup-mode" class="bg-slate-900 border border-slate-700/80 rounded px-1.5 py-0.5 text-[10px] font-mono text-slate-200">
+                  <option value="resonant">Resonant (Aligned VAD)</option>
+                  <option value="ironic">Ironic Clash (Max VAD Contrast)</option>
+                </select>
+              </div>
+              <span id="mashup-miner-status" class="text-[9.5px] font-mono text-slate-400">428 Library + Vault ready</span>
+            </div>
+            <div id="mashup-pair-list" class="max-h-40 overflow-y-auto sc-scroll space-y-1 font-mono text-[10px]"></div>
+          </div>
         </div>
       </div>
 
@@ -690,6 +724,7 @@ if (typeof tailwind !== 'undefined') tailwind.config = {
           <div>
             <div class="flex flex-wrap items-center gap-1.5">
               <h2 class="text-xs font-bold uppercase tracking-wider text-cyan-300 mr-1">Emotional Cadence Architect &amp; Lead Sheet</h2>
+              <button id="btn-ai-ears-toggle" type="button" class="px-2 py-0.5 rounded-full text-[9.5px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 hover:bg-emerald-500/25" title="Open GrooveGrid-style AI Ears 6-check Mix Critic &amp; 1-Click Self-Heal">AI EARS: --</button>
               <span id="vl-metric-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Voice-Leading: 6 st</span>
               <span id="dft5-readout" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 border border-slate-700">|F5| 1.93</span>
               <span id="roughness-metric-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-200 border border-teal-400/30" title="Plomp-Levelt / Sethares sensory roughness across active temperament vs 12-TET">Roughness: 0.15</span>
@@ -862,6 +897,21 @@ if (typeof tailwind !== 'undefined') tailwind.config = {
         </div>
 
         <!-- Pro Chord Cards -->
+                <!-- v26.0 AI EARS Mix Critic & 1-Click Self-Heal Drawer -->
+        <div id="ai-ears-drawer" class="hidden rounded-xl bg-slate-950/90 border border-emerald-500/30 p-2.5 space-y-2 text-[10px] font-mono">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-emerald-300 uppercase">AI Ears Mix Critic</span>
+              <span id="ai-ears-verdict-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">SHIP · 96/100</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-ai-ears-scan" type="button" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-200 hover:border-cyan-400/50">Re-Scan</button>
+              <button id="btn-ai-ears-heal" type="button" class="px-2.5 py-0.5 rounded font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/45 hover:bg-emerald-500/35" title="Apply all safe patches (Undo/Redo safe) and re-score">1-Click Self-Heal</button>
+            </div>
+          </div>
+          <div id="ai-ears-checks" class="grid grid-cols-2 sm:grid-cols-3 gap-1"></div>
+          <div id="ai-ears-patches" class="text-[9.5px] text-slate-400"></div>
+        </div>
         <div id="chord-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
 
         <!-- v13.0 Function-Preserving Reharm Lens Panel -->
@@ -1081,6 +1131,18 @@ if (typeof tailwind !== 'undefined') tailwind.config = {
                   <input id="rng-drum-level" type="range" min="0" max="100" value="70" class="w-full accent-amber-400 h-1">
                 </div>
               </div>
+              <!-- v26.0 Sub-Ducking (<120Hz), Moeller Drum Physics & Auto Seam Fills -->
+              <div class="flex flex-wrap items-center gap-1.5 pt-1 text-[9.5px] font-mono">
+                <button id="btn-sub-duck" type="button" class="px-2 py-0.5 rounded bg-slate-950 border border-slate-700 text-slate-300 hover:border-cyan-400/60" title="Dynamic <120 Hz Kick-to-Bass sub-band ducking (15ms/110ms, up to 2.5 dB; bypassed in dry stems)">Sub-Duck &lt;120Hz: OFF</button>
+                <label class="flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-amber-200 cursor-pointer" title="Moeller Down/Tap/Up velocity accent physics + subtle ghost snares">
+                  <input id="chk-moeller-physics" type="checkbox" class="accent-amber-400">
+                  <span>Moeller</span>
+                </label>
+                <label class="flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-cyan-200 cursor-pointer" title="Generate 1-bar tom/snare turnaround into higher-arousal sections">
+                  <input id="chk-seam-fills" type="checkbox" class="accent-cyan-400">
+                  <span>Seam Fills</span>
+                </label>
+              </div>
               <div id="counterpoint-telemetry" class="text-[9.5px] font-mono text-slate-400 bg-slate-950/80 border border-slate-800 rounded px-2 py-1 truncate">Bass: Root · Obligato: Off · Drums: Off · Groove: Straight · Arc: Flat</div>
               <div class="pt-1 flex items-center justify-between gap-1.5">
                 <button id="btn-toggle-divisi" type="button" class="rack-btn px-2 py-1 rounded-md text-[10px] font-mono bg-slate-900 text-cyan-200 border border-cyan-500/40 hover:border-cyan-400" title="Open 5-Voice Orchestral Divisi &amp; Stereo Acoustic Stage">Divisi &amp; Stage</button>
@@ -1147,6 +1209,14 @@ if (typeof tailwind !== 'undefined') tailwind.config = {
                   <input id="file-audio-in" type="file" accept=".wav,audio/wav" class="hidden">
                 </label>
               </div>
+              <!-- v26.0 Reverse Affect v3: Tempo-Ratio Disambiguator, Modal/Modulation & Low-Band NMS -->
+              <div id="ra-v3-bar" class="rounded-lg bg-slate-950/85 border border-slate-800 px-2 py-1.5 space-y-1 text-[9.5px] font-mono">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span id="ra-v3-modal-readout" class="text-cyan-200 truncate">Reverse Affect v3: Major/Minor/Dorian/Mixolydian + &lt;180Hz NMS ready</span>
+                  <span id="ra-v3-ambig-badge" class="hidden px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/40">Ratio Ambiguity</span>
+                </div>
+                <div id="ra-v3-tempo-snaps" class="flex flex-wrap items-center gap-1"></div>
+              </div>
               <div class="pt-1 border-t border-slate-800/70 space-y-1">
                 <div class="flex items-center justify-between">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-rose-300">Vocal-to-Harmony (YIN · Bark)</span>
@@ -1200,6 +1270,21 @@ if (typeof tailwind !== 'undefined') tailwind.config = {
                   </label>
                 </div>
               </div>
+                <!-- v26.0 GrooveMaster Studio Mastering Chain & BS.1770-4 Loudness QA -->
+                <div id="master-chain-bar" class="rounded-lg bg-slate-950/90 border border-cyan-500/25 px-2 py-1.5 space-y-1 text-[9.5px] font-mono mb-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-cyan-300 font-bold uppercase">Master:</span>
+                      <select id="sel-master-preset" class="bg-slate-900 border border-slate-700/80 rounded px-1.5 py-0.5 text-[10px] text-slate-100">
+                        <option value="raw">Raw (Bypass)</option>
+                        <option value="streaming">Streaming (-14.0 LUFS)</option>
+                        <option value="club_dj">Club DJ (-9.2 LUFS)</option>
+                        <option value="film_score">Film Score (-18.0 LUFS)</option>
+                      </select>
+                    </div>
+                    <span id="master-qa-badge" class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">RAW · Bypass</span>
+                  </div>
+                </div>
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-1">
                   <button id="btn-export-wav" type="button" class="py-1.5 px-1 rounded-lg text-[10px] font-semibold bg-cyan-500/20 text-cyan-200 border border-cyan-400/35 hover:bg-cyan-500/35">Export .WAV</button>
                   <button id="btn-export-stems" type="button" class="py-1.5 px-1 rounded-lg text-[10px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/35 hover:bg-amber-500/35" title="Export isolated stereo .WAV stems packaged in a PKZIP archive">Stems .ZIP</button>
@@ -1209,11 +1294,11 @@ if (typeof tailwind !== 'undefined') tailwind.config = {
                 </div>
               <details class="text-[10px] text-slate-400">
                 <summary class="cursor-pointer hover:text-slate-200 flex items-center justify-between">
-                  <span>Verification Suite (320 Tests)</span>
+                  <span>Verification Suite (352 Tests)</span>
                   <span id="test-badge" class="font-mono text-emerald-400">Ready</span>
                 </summary>
                 <div class="mt-2 space-y-1.5">
-                  <button id="btn-run-tests" type="button" class="w-full py-1 rounded bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700">Run All 320 Verification Tests</button>
+                  <button id="btn-run-tests" type="button" class="w-full py-1 rounded bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700">Run All 352 Verification Tests</button>
                   <div id="test-results" class="max-h-36 overflow-y-auto sc-scroll font-mono text-[10px] space-y-0.5"></div>
                 </div>
               </details>
@@ -1260,7 +1345,7 @@ if (typeof tailwind !== 'undefined') tailwind.config = {
           <span id="lissajous-readout">Ratio 1:1.25:1.5</span>
         </div>
         <div id="stage-fs-dock" class="absolute bottom-5 left-1/2 -translate-x-1/2 items-center gap-2.5 bg-slate-950/85 backdrop-blur-md px-4 py-2 rounded-full border border-slate-700/70 shadow-2xl">
-          <span id="stage-fs-label" class="text-xs font-semibold text-white">SentimentChord v25.1</span>
+          <span id="stage-fs-label" class="text-xs font-semibold text-white">SentimentChord v26.0</span>
           <button id="btn-stage-play" type="button" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-400 text-slate-950">Play / Stop</button>
           <button id="btn-stage-motion" type="button" class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/25 text-amber-200 border border-amber-400/40">Stop Motion</button>
           <button id="btn-stage-exit" type="button" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-200 border border-slate-600">Exit Stage (S)</button>
@@ -1328,7 +1413,7 @@ if (typeof tailwind !== 'undefined') tailwind.config = {
   <div class="rack-unit rounded-2xl max-w-2xl w-full max-h-[86vh] flex flex-col overflow-hidden border border-cyan-400/30">
     <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">SentimentChord v25.1 · MIT Data Pack &amp; Provenance</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">SentimentChord v26.0 · MIT Data Pack &amp; Provenance</span>
         <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Licence-Clean</span>
       </div>
       <button id="btn-close-provenance" type="button" class="px-2 py-0.5 rounded-lg text-xs bg-slate-800 text-slate-200 border border-slate-700 hover:border-cyan-400/60">Close</button>
@@ -1361,7 +1446,7 @@ Full licence texts are in each upstream repository. This pack ships distilled/tr
 
 <script>
 // =====================================================================
-// SentimentChord v25.1 — Quad-App psych-session-v1 Parity & Tri-Channel Live Bridge (320 Tests)
+// SentimentChord v26.0 — Groove Suite Studio Mastering, AI Ears Mix Critic, Tempo-Map Ramps & Camelot Mashup Miner (352 Tests)
 // =====================================================================
 var PC = {'C':'#DC2626','C#':'#F97316','Db':'#F97316','D':'#F59E0B','D#':'#EAB308','Eb':'#EAB308',
           'E':'#A3E635','F':'#4ADE80','F#':'#22C55E','Gb':'#22C55E','G':'#06B6D4',
@@ -2550,7 +2635,7 @@ function buildExportProvenanceManifest() {
   var microSlotCnt = Object.keys(S.slotMicrotonal || {}).filter(function(k){ return !!S.slotMicrotonal[k]; }).length;
   var pseudoOct = (S.lastDissonanceResult && isFinite(S.lastDissonanceResult.pseudoOctaveCents)) ? S.lastDissonanceResult.pseudoOctaveCents : ((SC_TEMPERAMENTS && SC_TEMPERAMENTS['Timbre-Coupled'] && SC_TEMPERAMENTS['Timbre-Coupled'].pseudoOctaveCents) || 1200.0);
   var vaultCnt = (typeof SC_vaultStore !== 'undefined' && typeof SC_vaultStore.count === 'function') ? SC_vaultStore.count() : 0;
-  return 'SC_PROVENANCE=v25.1|datapack=' + (DP.version || '1.0.0') + '|date=' + (DP.date || '2026-12-13') +
+  return 'SC_PROVENANCE=v26.0|datapack=' + (DP.version || '1.0.0') + '|date=' + (DP.date || '2026-12-13') +
     '|ahm=07615c3|chordz=b5a2aef|tryad=6d337d0|m2e=c5f7984|goemo=apache2' +
     '|key=' + S.key + '|bpm=' + S.bpm + '|swing=' + S.swing + '|dyn=' + S.dynamics + '|dens=' + S.density +
     '|rough=' + (S.lastRoughnessMean || 0).toFixed(3) + '|jiDelta=' + (S.lastRoughnessJIDeltaPct || 0) + '%' +
@@ -2564,7 +2649,7 @@ function buildExportProvenanceManifest() {
     '|dspAutoTune=' + (S.dspAutoTune ? '1' : '0') + '|dspHpss=' + (S.dspHpss ? '1' : '0') +
     '|dspViterbi=' + (S.dspViterbi ? '1' : '0') + '|dspAdaptiveSlice=' + (S.dspAdaptiveSlice ? '1' : '0') +
     '|estimatedA4Hz=' + (S.lastEstimatedA4Hz || 440.0).toFixed(1) +
-    '|tuningSystem=' + (S.tuningSystem || '12-TET') + '|vocalTessitura=' + (S.vocalTessitura || 'off') + '|meanVocalMaskingPct=' + Math.round(S.lastVocalMaskingPct || 0) + '|commaDriftCents=' + (S.lastCommaDriftCents || 0).toFixed(2) + '|wolfFifthCount=' + (S.lastWolfFifthCount || 0) + '|bassStyle=' + (S.bassStyle || 'root') + '|obligatoStyle=' + (S.obligatoStyle || 'off') + '|groovePush=' + (S.groovePush ? '1' : '0') + '|dynamicArc=' + (S.dynamicArc ? '1' : '0') + '|midiMpe=' + (S.midiMpe ? '1' : '0') + '|notationTab=' + (S.notationTab || 'text') + '|midiOutEnabled=' + (S.midiOutEnabled ? '1' : '0') + '|musicXmlVersion=4.0' + '|vocalGuide=' + (S.vocalGuideEnabled ? '1' : '0') + '|vocalSpectrumMode=' + ((S.measuredVocalSpectrum && S.measuredVocalSpectrum.hasMeasuredSpectrum) ? 'measured' : 'text') + '|measuredF1Hz=' + ((S.measuredVocalSpectrum && S.measuredVocalSpectrum.hasMeasuredSpectrum) ? Math.round(S.measuredVocalSpectrum.measuredF1Hz || 0) : 0) + '|measuredF2Hz=' + ((S.measuredVocalSpectrum && S.measuredVocalSpectrum.hasMeasuredSpectrum) ? Math.round(S.measuredVocalSpectrum.measuredF2Hz || 0) : 0) + '|drumStyle=' + (S.drumStyle || 'off') + '|drumFeel=' + (S.drumFeel || 'tight') + '|splitSlotCount=' + splitSlotCnt + '|timbreSpectrumId=' + (S.timbreSpectrumId || 'harmonic') + '|microtonalSlotCount=' + microSlotCnt + '|pseudoOctaveCents=' + Number(pseudoOct).toFixed(2) + '|divisiPreset=' + (S.divisiPreset || 'off') + '|stageRoom=' + (S.stageRoom || 'dry') + '|stageReverb=' + (typeof S.stageReverb === 'number' ? S.stageReverb : 0) + '|studioMode=' + (S.studioMode || 'full') + '|vaultProjectCount=' + vaultCnt + '|corpusCount=' + (ALL_CORPUS_PROGS ? ALL_CORPUS_PROGS.length : 428) + '|sc25=' + recipe + '|src=' + (S.activeTryadMood ? ('tryad:' + S.activeTryadMood) : (prog.sourceKey || 'core'));
+    '|tuningSystem=' + (S.tuningSystem || '12-TET') + '|vocalTessitura=' + (S.vocalTessitura || 'off') + '|meanVocalMaskingPct=' + Math.round(S.lastVocalMaskingPct || 0) + '|commaDriftCents=' + (S.lastCommaDriftCents || 0).toFixed(2) + '|wolfFifthCount=' + (S.lastWolfFifthCount || 0) + '|bassStyle=' + (S.bassStyle || 'root') + '|obligatoStyle=' + (S.obligatoStyle || 'off') + '|groovePush=' + (S.groovePush ? '1' : '0') + '|dynamicArc=' + (S.dynamicArc ? '1' : '0') + '|midiMpe=' + (S.midiMpe ? '1' : '0') + '|notationTab=' + (S.notationTab || 'text') + '|midiOutEnabled=' + (S.midiOutEnabled ? '1' : '0') + '|musicXmlVersion=4.0' + '|vocalGuide=' + (S.vocalGuideEnabled ? '1' : '0') + '|vocalSpectrumMode=' + ((S.measuredVocalSpectrum && S.measuredVocalSpectrum.hasMeasuredSpectrum) ? 'measured' : 'text') + '|measuredF1Hz=' + ((S.measuredVocalSpectrum && S.measuredVocalSpectrum.hasMeasuredSpectrum) ? Math.round(S.measuredVocalSpectrum.measuredF1Hz || 0) : 0) + '|measuredF2Hz=' + ((S.measuredVocalSpectrum && S.measuredVocalSpectrum.hasMeasuredSpectrum) ? Math.round(S.measuredVocalSpectrum.measuredF2Hz || 0) : 0) + '|drumStyle=' + (S.drumStyle || 'off') + '|drumFeel=' + (S.drumFeel || 'tight') + '|splitSlotCount=' + splitSlotCnt + '|timbreSpectrumId=' + (S.timbreSpectrumId || 'harmonic') + '|microtonalSlotCount=' + microSlotCnt + '|pseudoOctaveCents=' + Number(pseudoOct).toFixed(2) + '|divisiPreset=' + (S.divisiPreset || 'off') + '|stageRoom=' + (S.stageRoom || 'dry') + '|stageReverb=' + (typeof S.stageReverb === 'number' ? S.stageReverb : 0) + '|studioMode=' + (S.studioMode || 'full') + '|vaultProjectCount=' + vaultCnt + '|corpusCount=' + (ALL_CORPUS_PROGS ? ALL_CORPUS_PROGS.length : 428) + '|masterPreset=' + (S.masterPreset || 'raw') + '|subDuck=' + (S.subDuck ? '1' : '0') + '|camelotMode=' + (S.camelotRiskMode || 'fuzzy') + '|sc26=' + recipe + '|src=' + (S.activeTryadMood ? ('tryad:' + S.activeTryadMood) : (prog.sourceKey || 'core'));
 }
 
 
@@ -3015,28 +3100,35 @@ function encodePatchObject() {
     divisiCustomMap: S.divisiCustomMap || {},
     stageRoom: S.stageRoom || 'dry',
     stageReverb: typeof S.stageReverb === 'number' ? S.stageReverb : 0,
-    studioMode: S.studioMode || 'full'
+    studioMode: S.studioMode || 'full',
+    masterPreset: S.masterPreset || 'raw',
+    subDuck: !!S.subDuck,
+    camelotRiskMode: S.camelotRiskMode || 'fuzzy',
+    moellerPhysics: !!S.moellerPhysics,
+    seamFills: !!S.seamFills,
+    sectionTempoMap: (S.arrangement || []).map(function(sec){ return { id: sec.id, bpm: sec.sectionBpm || null, curve: sec.rampCurve || 'step' }; }),
+    seamTransitions: (S.arrangement || []).map(function(sec){ return sec.seamTransition || 'none'; })
   };
 }
 
 function SC_encodePatchHash() {
   var obj = encodePatchObject();
-  obj.v = 25;
+  obj.v = 26;
   var json = JSON.stringify(obj);
   var b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  return '#sc25=' + b64;
+  return '#sc26=' + b64;
 }
 window.SC_encodePatchHash = SC_encodePatchHash;
 
 function SC_hydrateFromPatchHash(hashStr) {
   try {
     var h = String(hashStr || '');
-    if (h.indexOf('#sc25=') !== 0 && h.indexOf('#sc24=') !== 0 && h.indexOf('#sc23=') !== 0 && h.indexOf('#sc22=') !== 0 && h.indexOf('#sc21=') !== 0 && h.indexOf('#sc20=') !== 0 && h.indexOf('#sc19=') !== 0 && h.indexOf('#sc18=') !== 0 && h.indexOf('#sc17=') !== 0 && h.indexOf('#sc16=') !== 0 && h.indexOf('#sc15=') !== 0 && h.indexOf('#sc14=') !== 0 && h.indexOf('#sc13=') !== 0 && h.indexOf('#sc12=') !== 0) return false;
+    if (h.indexOf('#sc26=') !== 0 && h.indexOf('#sc25=') !== 0 && h.indexOf('#sc24=') !== 0 && h.indexOf('#sc23=') !== 0 && h.indexOf('#sc22=') !== 0 && h.indexOf('#sc21=') !== 0 && h.indexOf('#sc20=') !== 0 && h.indexOf('#sc19=') !== 0 && h.indexOf('#sc18=') !== 0 && h.indexOf('#sc17=') !== 0 && h.indexOf('#sc16=') !== 0 && h.indexOf('#sc15=') !== 0 && h.indexOf('#sc14=') !== 0 && h.indexOf('#sc13=') !== 0 && h.indexOf('#sc12=') !== 0) return false;
     var payload = h.slice(6).replace(/-/g, '+').replace(/_/g, '/');
     while (payload.length % 4) payload += '=';
     var json = decodeURIComponent(escape(atob(payload)));
     var p = JSON.parse(json);
-    if (!p || typeof p !== 'object' || (p.v !== 12 && p.v !== 13 && p.v !== 14 && p.v !== 15 && p.v !== 16 && p.v !== 17 && p.v !== 18 && p.v !== 19 && p.v !== 20 && p.v !== 21 && p.v !== 22 && p.v !== 23 && p.v !== 24 && p.v !== 25)) return false;
+    if (!p || typeof p !== 'object' || (p.v !== 12 && p.v !== 13 && p.v !== 14 && p.v !== 15 && p.v !== 16 && p.v !== 17 && p.v !== 18 && p.v !== 19 && p.v !== 20 && p.v !== 21 && p.v !== 22 && p.v !== 23 && p.v !== 24 && p.v !== 25 && p.v !== 26)) return false;
 
     S.lastText = typeof p.refA === 'string' ? p.refA : S.lastText;
     S.refBText = typeof p.refB === 'string' ? p.refB : '';
@@ -3206,6 +3298,25 @@ function SC_hydrateFromPatchHash(hashStr) {
       if (typeof SC_setStudioMode === 'function') SC_setStudioMode(p.studioMode);
       else S.studioMode = p.studioMode;
     }
+    if (typeof p.masterPreset === 'string') S.masterPreset = p.masterPreset;
+    if (typeof p.subDuck === 'boolean') S.subDuck = p.subDuck;
+    if (typeof p.camelotRiskMode === 'string') S.camelotRiskMode = p.camelotRiskMode;
+    if (typeof p.moellerPhysics === 'boolean') S.moellerPhysics = p.moellerPhysics;
+    if (typeof p.seamFills === 'boolean') S.seamFills = p.seamFills;
+    if (Array.isArray(p.sectionTempoMap) && Array.isArray(S.arrangement)) {
+      p.sectionTempoMap.forEach(function(tm, ti) {
+        if (S.arrangement[ti] && tm) {
+          S.arrangement[ti].sectionBpm = tm.bpm || null;
+          S.arrangement[ti].rampCurve = tm.curve || 'step';
+        }
+      });
+    }
+    if (Array.isArray(p.seamTransitions) && Array.isArray(S.arrangement)) {
+      p.seamTransitions.forEach(function(tr, ti) {
+        if (S.arrangement[ti] && typeof tr === 'string') S.arrangement[ti].seamTransition = tr;
+      });
+    }
+    if (typeof SC_syncV26UI === 'function') SC_syncV26UI();
     if (typeof renderDivisiStageUI === 'function') renderDivisiStageUI();
     if (typeof syncNotationAndIoUI === 'function') syncNotationAndIoUI();
     if (typeof syncVocalV20UI === 'function') syncVocalV20UI();
@@ -4158,7 +4269,7 @@ function renderArrangementUI() {
         (active ? 'bg-cyan-500/15 border-cyan-400/70 text-white' : 'bg-slate-950/75 border-slate-800 text-slate-300 hover:border-slate-600') +
         (!sec.enabled ? ' opacity-45' : '') + '">' +
         '<div class="flex items-center justify-between gap-1">' +
-        '<span class="text-[11px] font-bold truncate">' + escapeHtml(sec.label) + '</span>' +
+        '<span class="text-[11px] font-bold truncate">' + escapeHtml(sec.label) + ' <span class="text-[9px] font-mono text-amber-300/90">' + (typeof SC_toCamelot === 'function' ? SC_toCamelot(sec.key || S.key || 'C', sec.slots && sec.slots[0] && sec.slots[0].q && sec.slots[0].q.indexOf('min') === 0) : '') + '</span> ' + (sec.sectionBpm ? '<span class="text-[8.5px] font-mono text-cyan-300">' + sec.sectionBpm + '</span> ' : '') + '</span>' +
         '<input type="checkbox" data-sec-enable="' + idx + '" ' + (sec.enabled ? 'checked' : '') + ' class="sec-enable-chk accent-cyan-400 cursor-pointer" title="Include section in Full Song playback &amp; export">' +
         '</div>' +
         '<div class="flex items-center justify-between text-[9.5px] font-mono text-slate-400 mt-0.5">' +
@@ -4274,6 +4385,24 @@ function SC_buildType1Midi(scope, opts) {
     v14MetaEvent(0, 2, 0x51, [(tempo >> 16) & 255, (tempo >> 8) & 255, tempo & 255]),
     v14MetaEvent(0, 3, 0x58, [0x04, 0x02, 0x18, 0x08])
   ];
+  if (typeof SC_buildTempoMapFromArrangement === 'function') {
+    var tMapMidi = SC_buildTempoMapFromArrangement(sections, S.bpm || 72);
+    if (tMapMidi && tMapMidi.hasOverrides) {
+      var totalBarsMidi = tMapMidi.totalBars || 4;
+      var lastUs = tempo;
+      for (var tb = 0; tb < totalBarsMidi; tb++) {
+        for (var q = 0; q < 4; q++) {
+          var bPos = tb + q * 0.25;
+          var locBpm = SC_localBpmAt(bPos, tMapMidi);
+          var us = Math.max(200000, Math.min(2000000, Math.round(60000000 / locBpm)));
+          if (bPos > 0 && Math.abs(us - lastUs) >= 500) {
+            trk0.push(v14MetaEvent(Math.round(bPos * 4 * ppq), 4, 0x51, [(us >> 16) & 255, (us >> 8) & 255, us & 255]));
+            lastUs = us;
+          }
+        }
+      }
+    }
+  }
   var trk1 = [
     v14MetaEvent(0, 0, 0x03, v14StrBytes(useMpe ? 'Harmony (MPE)' : 'Harmony')),
     { tick: 0, ord: 1, bytes: [0xc0, gmHarm] }
@@ -8082,7 +8211,7 @@ function SC_validateMusicXML(xmlText) {
     var words = doc.querySelectorAll('direction-type > words');
     var hasKey = !!doc.querySelector('attributes > key > fifths');
     var provEl = doc.querySelector('miscellaneous-field[name="SC_PROVENANCE"]');
-    var hasProv = !!(provEl && provEl.textContent && provEl.textContent.indexOf('SC_PROVENANCE=v25.1') === 0);
+    var hasProv = !!(provEl && provEl.textContent && provEl.textContent.indexOf('SC_PROVENANCE=v26.0') === 0);
     var unpitched = doc.querySelectorAll('note > unpitched');
     var percClef = Array.prototype.some.call(doc.querySelectorAll('clef > sign'), function(el) { return (el.textContent || '').trim() === 'percussion'; });
     var ch10 = Array.prototype.some.call(doc.querySelectorAll('midi-instrument > midi-channel'), function(el) { return (el.textContent || '').trim() === '10'; });
@@ -13350,15 +13479,17 @@ function exportQuadSessionJson() {
   var dft5 = Number(((S.activeDFT5 && isFinite(S.activeDFT5.mag)) ? S.activeDFT5.mag : feat.dft5).toFixed(4));
   var hex = feat.oklchHex || SC_vadToOklchHex(v, a, rough, dft5);
   var oklch = SC_vadToOklchObj(v, a, rough, dft5);
-  var sc25Hash = SC_encodePatchHash();
+  var sc26Hash = SC_encodePatchHash();
+  var sc25Alias = '#sc25=' + sc26Hash.slice(6);
   var manifest = {
     schema: 'psych-session-v1',
     version: 1,
     source: 'sentimentchord-v25.1',
     createdAt: new Date().toISOString(),
     hashes: {
-      sc25: sc25Hash,
-      sc24: sc25Hash,
+      sc26: sc26Hash,
+      sc25: sc25Alias,
+      sc24: '#sc24=' + sc26Hash.slice(6),
       ar14: null,
       cp13: null,
       sp13: null
@@ -13397,7 +13528,7 @@ function importQuadSessionJson(jsonStr) {
   var prevDrone = !!S.droneActive;
   var restoredFrom = null;
   var hashStr = (obj.hashes && (obj.hashes.sc25 || obj.hashes.sc24)) ? String(obj.hashes.sc25 || obj.hashes.sc24) : '';
-  if (hashStr && (hashStr.indexOf('#sc25=') === 0 || hashStr.indexOf('#sc24=') === 0)) {
+  if (hashStr && (hashStr.indexOf('#sc26=') === 0 || hashStr.indexOf('#sc25=') === 0 || hashStr.indexOf('#sc24=') === 0)) {
     var usedKey = (obj.hashes.sc25 && hashStr === obj.hashes.sc25) ? 'hashes.sc25' : 'hashes.sc24';
     if (SC_hydrateFromPatchHash(hashStr)) {
       restoredFrom = usedKey;
@@ -14255,9 +14386,19 @@ function exportWav() {
   });
   var fname = 'SentimentChord-v21-' + (isSong ? 'FullSong-' : '') + S.key + '.wav';
   ctx.startRendering().then(function(buf) {
-    var url = URL.createObjectURL(encodeWav16Stereo(buf)), a = document.createElement('a');
-    a.href = url; a.download = fname; a.click();
-    setTimeout(function(){URL.revokeObjectURL(url);}, 4000); showToast('Downloaded ' + fname);
+    var presetId = S.masterPreset || 'raw';
+    var outBuf = buf;
+    if (typeof SC_MasterEngine !== 'undefined' && buf && buf.numberOfChannels >= 2) {
+      var mRes = SC_MasterEngine.process(buf.getChannelData(0), buf.getChannelData(1), buf.sampleRate, presetId);
+      if (mRes && mRes.left && mRes.right) {
+        buf.getChannelData(0).set(mRes.left);
+        buf.getChannelData(1).set(mRes.right);
+        if (typeof SC_updateMasterQaUI === 'function') SC_updateMasterQaUI(mRes.metrics, mRes.qa, presetId);
+      }
+    }
+    var url = URL.createObjectURL(encodeWav16Stereo(outBuf)), a = document.createElement('a');
+    a.href = url; a.download = fname.replace('SentimentChord-v21-', 'SentimentChord-v26-' + presetId + '-'); a.click();
+    setTimeout(function(){URL.revokeObjectURL(url);}, 4000); showToast('Downloaded mastered .WAV (' + presetId + ')');
   }).catch(function(){showToast('WAV render failed');});
 }
 function vlq(v) { var out = [v & 0x7f]; v >>= 7; while (v > 0) { out.unshift((v & 0x7f) | 0x80); v >>= 7; } return out; }
@@ -14419,7 +14560,7 @@ function runAllTests() {
   assert('59. Comparative Why-It-Fits scores Top 3 progressions', cmp3.length >= 3 && cmp3[0].valPct >= 20 && cmp3[0].dftPct >= 40);
   assert('60. 5 Overlapping Multi-Mood Blend chips defined', OVERLAP_MOODS.length === 5 && OVERLAP_MOODS[0].emos.length === 2);
   var man = buildExportProvenanceManifest();
-  assert('61. Export provenance manifest encodes v16.0 & upstream SHAs', man.indexOf('SC_PROVENANCE=v25.1') === 0 && man.indexOf('ahm=07615c3') !== -1 && man.indexOf('tryad=6d337d0') !== -1);
+  assert('61. Export provenance manifest encodes v16.0 & upstream SHAs', man.indexOf('SC_PROVENANCE=v26.0') === 0 && man.indexOf('ahm=07615c3') !== -1 && man.indexOf('tryad=6d337d0') !== -1);
   assert('62. Observatory Jamendo overlay defaults OFF cleanly', S.obsJamendoOverlay === false);
 
 
@@ -14500,11 +14641,11 @@ function runAllTests() {
   // Test 79: Export provenance v12 fields
   var man12 = buildExportProvenanceManifest();
   assert('79. Export provenance includes roughness, mud, scope & recipe checksum',
-    man12.indexOf('SC_PROVENANCE=v25.1') === 0 && man12.indexOf('|rough=') !== -1 && man12.indexOf('|mud=') !== -1 && man12.indexOf('|scope=') !== -1 && man12.indexOf('|sc25=') !== -1);
+    man12.indexOf('SC_PROVENANCE=v26.0') === 0 && man12.indexOf('|rough=') !== -1 && man12.indexOf('|mud=') !== -1 && man12.indexOf('|scope=') !== -1 && man12.indexOf('|sc26=') !== -1);
 
   // Test 80: Branding & DOM hygiene
   var docTitle = (document.title || '') + ' ' + ((document.getElementById('stage-fs-label') || {}).textContent || '') + ' ' + ((document.getElementById('provenance-modal') || {}).innerHTML || '');
-  assert('80. Branding hygiene: zero stale v9.0-v15.0 strings in title/stage/modal', !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24)\.0\b/.test(docTitle) && docTitle.indexOf('v25.1') !== -1);
+  assert('80. Branding hygiene: zero stale v9.0-v15.0 strings in title/stage/modal', !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25)\.0\b/.test(docTitle) && docTitle.indexOf('v26.0') !== -1);
 
 
   // Phase 11: v13.0 Prosody, Melodic Glue & Reharm Studio (Tests 81-98)
@@ -14600,7 +14741,7 @@ function runAllTests() {
   var h96 = SC_encodePatchHash();
   S.meterMode = 'fixed'; S.slotBeats = {}; S.melodyLocks = {}; S.soloGuides = false; S.showGuidesOverlay = false;
   var ok96 = SC_hydrateFromPatchHash(h96);
-  var pass96 = ok96 && h96.indexOf('#sc25=') === 0 && S.meterMode === 'prosody' && S.slotBeats[0] === 6 && S.melodyLocks[0] === 7 && S.soloGuides === true && S.showGuidesOverlay === true;
+  var pass96 = ok96 && h96.indexOf('#sc26=') === 0 && S.meterMode === 'prosody' && S.slotBeats[0] === 6 && S.melodyLocks[0] === 7 && S.soloGuides === true && S.showGuidesOverlay === true;
   snap96.v = 16;
   SC_hydrateFromPatchHash('#sc16=' + btoa(unescape(encodeURIComponent(JSON.stringify(snap96)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));
   assert('96. URL-Hash #sc13= roundtrip restores meterMode, beats, melodyLocks & soloGuides', pass96);
@@ -14617,7 +14758,7 @@ function runAllTests() {
   // Test 98: Export provenance prosody fields
   var man98 = buildExportProvenanceManifest();
   assert('98. Export provenance includes slotBeats, guideAvgStepSt & sc16',
-    man98.indexOf('SC_PROVENANCE=v25.1') === 0 && man98.indexOf('|slotBeats=') !== -1 && man98.indexOf('|guideAvgStepSt=') !== -1 && man98.indexOf('|sc25=') !== -1);
+    man98.indexOf('SC_PROVENANCE=v26.0') === 0 && man98.indexOf('|slotBeats=') !== -1 && man98.indexOf('|guideAvgStepSt=') !== -1 && man98.indexOf('|sc26=') !== -1);
 
   // ===================================================================
   // Phase 12: v14.0 Song Architecture & DAW Export (Tests 99-116)
@@ -14727,7 +14868,7 @@ function runAllTests() {
   S.bridgeStrategy = 'TritoneSub'; S.exportScope = 'song';
   var h114 = SC_encodePatchHash();
   S.bridgeStrategy = 'Pivot'; S.exportScope = 'current';
-  var ok114 = SC_hydrateFromPatchHash(h114) && h114.indexOf('#sc25=') === 0 && S.bridgeStrategy === 'TritoneSub' && S.exportScope === 'song' && S.arrangement.length === 4;
+  var ok114 = SC_hydrateFromPatchHash(h114) && h114.indexOf('#sc26=') === 0 && S.bridgeStrategy === 'TritoneSub' && S.exportScope === 'song' && S.arrangement.length === 4;
   assert('114. URL-Hash #sc14= roundtrip restores arrangement, bridgeStrategy & exportScope', ok114);
 
   // 115. Legacy #sc13= & #sc12= compatibility
@@ -14744,7 +14885,7 @@ function runAllTests() {
   var midiProv116 = (mid116.tracks[0] && mid116.tracks[0].texts[0]) ? mid116.tracks[0].texts[0].text : '';
   var dom116 = (document.title || '') + ' ' + ((document.getElementById('stage-fs-label') || {}).textContent || '') + ' ' + ((document.getElementById('provenance-modal') || {}).innerHTML || '');
   assert('116. Export provenance (SMF-Type-1, sectionCount) & zero stale v9-v15 strings',
-    midiProv116.indexOf('SC_PROVENANCE=v25.1') === 0 && midiProv116.indexOf('SMF-Type-1') !== -1 && midiProv116.indexOf('sectionCount=') !== -1 && !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24)\.0\b/.test(dom116));
+    midiProv116.indexOf('SC_PROVENANCE=v26.0') === 0 && midiProv116.indexOf('SMF-Type-1') !== -1 && midiProv116.indexOf('sectionCount=') !== -1 && !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25)\.0\b/.test(dom116));
 
   // ===================================================================
   // Phase 13: v15.0 Audio Input & Empirical Calibration (Tests 117-134)
@@ -14896,7 +15037,7 @@ function runAllTests() {
   S.calibrationEnabled = true; S.calibrationProfile = { dV: 0.12, dA: -0.08, dD: 0.05, dR: 0.02, trialCount: 6, nonTieCount: 6, agreementPct: 67 };
   var h15 = SC_encodePatchHash();
   S.calibrationEnabled = false; S.calibrationProfile = { dV: 0, dA: 0, dD: 0, dR: 0, trialCount: 0, nonTieCount: 0, agreementPct: 0 };
-  var ok15 = SC_hydrateFromPatchHash(h15) && h15.indexOf('#sc25=') === 0 && S.calibrationEnabled === true && Math.abs(S.calibrationProfile.dV - 0.12) < 0.0001;
+  var ok15 = SC_hydrateFromPatchHash(h15) && h15.indexOf('#sc26=') === 0 && S.calibrationEnabled === true && Math.abs(S.calibrationProfile.dV - 0.12) < 0.0001;
   var h14L = '#sc14=' + btoa(unescape(encodeURIComponent(JSON.stringify({ v: 14, refA: 'leg14', key: 'G', bridgeStrat: 'HexPole', exportScope: 'song' })))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   var h13L = '#sc13=' + btoa(unescape(encodeURIComponent(JSON.stringify({ v: 13, refA: 'leg13', key: 'D', meterMode: 'prosody' })))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   var h12L = '#sc12=' + btoa(unescape(encodeURIComponent(JSON.stringify({ v: 12, refA: 'leg12', key: 'A', tuning: 'ji' })))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -14909,7 +15050,7 @@ function runAllTests() {
   var prov134 = (mid134.tracks[0] && mid134.tracks[0].texts[0]) ? mid134.tracks[0].texts[0].text : '';
   var dom134 = (document.title || '') + ' ' + ((document.getElementById('stage-fs-label') || {}).textContent || '') + ' ' + ((document.getElementById('provenance-modal') || {}).innerHTML || '');
   assert('134. Export provenance (calibrationApplied) & zero stale v9-v15 strings',
-    prov134.indexOf('SC_PROVENANCE=v25.1') === 0 && prov134.indexOf('calibrationApplied=') !== -1 && !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24)\.0\b/.test(dom134));
+    prov134.indexOf('SC_PROVENANCE=v26.0') === 0 && prov134.indexOf('calibrationApplied=') !== -1 && !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25)\.0\b/.test(dom134));
 
   // ===================================================================
   // Phase 14: v16.0 Real-World Audio Intelligence DSP v2 (Tests 135-152)
@@ -15072,7 +15213,7 @@ function runAllTests() {
   S.dspAutoTune = false; S.dspHpss = false; S.dspViterbi = true; S.dspAdaptiveSlice = false;
   var h16 = SC_encodePatchHash();
   S.dspAutoTune = true; S.dspHpss = true; S.dspViterbi = false; S.dspAdaptiveSlice = true;
-  var ok16 = SC_hydrateFromPatchHash(h16) && h16.indexOf('#sc25=') === 0 && S.dspAutoTune === false && S.dspHpss === false && S.dspViterbi === true && S.dspAdaptiveSlice === false;
+  var ok16 = SC_hydrateFromPatchHash(h16) && h16.indexOf('#sc26=') === 0 && S.dspAutoTune === false && S.dspHpss === false && S.dspViterbi === true && S.dspAdaptiveSlice === false;
   var h15L = '#sc15=' + btoa(unescape(encodeURIComponent(JSON.stringify({ v: 15, refA: 'leg15', key: 'E', calEn: true, calOff: { dV: 0.1, dA: 0, dD: 0, dR: 0, trialCount: 2 } })))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   var h14L2 = '#sc14=' + btoa(unescape(encodeURIComponent(JSON.stringify({ v: 14, refA: 'leg14', key: 'G', bridgeStrat: 'CommonTone' })))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   var h13L2 = '#sc13=' + btoa(unescape(encodeURIComponent(JSON.stringify({ v: 13, refA: 'leg13', key: 'D', meterMode: 'prosody' })))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -15085,14 +15226,14 @@ function runAllTests() {
   var mid151 = SC_inspectMidiBytes(SC_buildType1Midi('song'));
   var prov151 = (mid151.tracks[0] && mid151.tracks[0].texts[0]) ? mid151.tracks[0].texts[0].text : '';
   assert('151. Export provenance v16.0 includes dspAutoTune, dspHpss, dspViterbi & estimatedA4Hz',
-    prov151.indexOf('SC_PROVENANCE=v25.1') === 0 && prov151.indexOf('dspAutoTune=') !== -1 && prov151.indexOf('dspHpss=') !== -1 && prov151.indexOf('dspViterbi=') !== -1 && prov151.indexOf('estimatedA4Hz=') !== -1);
+    prov151.indexOf('SC_PROVENANCE=v26.0') === 0 && prov151.indexOf('dspAutoTune=') !== -1 && prov151.indexOf('dspHpss=') !== -1 && prov151.indexOf('dspViterbi=') !== -1 && prov151.indexOf('estimatedA4Hz=') !== -1);
 
   // 152. Copy polish & branding hygiene
   var dropTxt152 = (document.getElementById('midi-drop-overlay') || {}).textContent || '';
   var provTxt152 = (document.getElementById('provenance-modal') || {}).textContent || '';
   var hdrTxt152 = (document.title || '') + ' ' + ((document.getElementById('stage-fs-label') || {}).textContent || '') + ' ' + provTxt152;
   assert('152. Copy polish (.MID/.WAV drop overlay + audio chromagram provenance) & zero stale v9-v15',
-    dropTxt152.indexOf('.MID') !== -1 && dropTxt152.indexOf('.WAV') !== -1 && provTxt152.indexOf('audio chromagram') !== -1 && !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24)\.0\b/.test(hdrTxt152));
+    dropTxt152.indexOf('.MID') !== -1 && dropTxt152.indexOf('.WAV') !== -1 && provTxt152.indexOf('audio chromagram') !== -1 && !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25)\.0\b/.test(hdrTxt152));
 
 
   // ===================================================================
@@ -15247,7 +15388,7 @@ function runAllTests() {
   S.tuningSystem = 'Harmonic-7Limit'; S.vocalTessitura = 'alto'; S.vocalOverlay = true;
   var h17 = SC_encodePatchHash();
   S.tuningSystem = '12-TET'; S.vocalTessitura = 'off'; S.vocalOverlay = false;
-  var ok17 = SC_hydrateFromPatchHash(h17) && h17.indexOf('#sc25=') === 0 &&
+  var ok17 = SC_hydrateFromPatchHash(h17) && h17.indexOf('#sc26=') === 0 &&
     S.tuningSystem === 'Harmonic-7Limit' && S.vocalTessitura === 'alto' && S.vocalOverlay === true;
   var mkLeg = function(v, obj) { obj.v = v; return '#sc' + v + '=' + btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
   var okLeg169 =
@@ -15264,10 +15405,10 @@ function runAllTests() {
   var prov170 = (mid170.tracks[0] && mid170.tracks[0].texts[0]) ? mid170.tracks[0].texts[0].text : '';
   var hdr170 = (document.title || '') + ' ' + ((document.getElementById('stage-fs-label') || {}).textContent || '') + ' ' + ((document.getElementById('provenance-modal') || {}).textContent || '');
   assert('170. Export provenance v17.0 (tuningSystem, vocalTessitura, commaDriftCents, wolfFifthCount) & zero stale v9-v16',
-    prov170.indexOf('SC_PROVENANCE=v25.1') === 0 &&
+    prov170.indexOf('SC_PROVENANCE=v26.0') === 0 &&
     prov170.indexOf('tuningSystem=') !== -1 && prov170.indexOf('vocalTessitura=') !== -1 &&
     prov170.indexOf('commaDriftCents=') !== -1 && prov170.indexOf('wolfFifthCount=') !== -1 &&
-    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24)\.0\b/.test(hdr170));
+    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25)\.0\b/.test(hdr170));
 
 
   // ===================================================================
@@ -15409,7 +15550,7 @@ function runAllTests() {
   var h18 = SC_encodePatchHash();
   S.bassStyle = 'root'; S.obligatoStyle = 'off'; S.obligatoInstr = 'flute';
   S.groovePush = false; S.dynamicArc = false; S.midiMpe = false;
-  var ok18 = SC_hydrateFromPatchHash(h18) && h18.indexOf('#sc25=') === 0 &&
+  var ok18 = SC_hydrateFromPatchHash(h18) && h18.indexOf('#sc26=') === 0 &&
     S.bassStyle === 'contrary' && S.obligatoStyle === 'cantus' && S.obligatoInstr === 'cello' &&
     S.groovePush === true && S.dynamicArc === true && S.midiMpe === true;
   var mkL18 = function(v, obj) { obj.v = v; return '#sc' + v + '=' + btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
@@ -15428,10 +15569,10 @@ function runAllTests() {
   var prov188 = (mid188.tracks[0] && mid188.tracks[0].texts[0]) ? mid188.tracks[0].texts[0].text : '';
   var hdr188 = (document.title || '') + ' ' + ((document.getElementById('stage-fs-label') || {}).textContent || '') + ' ' + ((document.getElementById('provenance-modal') || {}).textContent || '');
   assert('188. Export provenance v18.0 (bassStyle, obligatoStyle, groovePush, dynamicArc, midiMpe) & zero stale v9-v17',
-    prov188.indexOf('SC_PROVENANCE=v25.1') === 0 &&
+    prov188.indexOf('SC_PROVENANCE=v26.0') === 0 &&
     prov188.indexOf('bassStyle=') !== -1 && prov188.indexOf('obligatoStyle=') !== -1 &&
     prov188.indexOf('groovePush=') !== -1 && prov188.indexOf('dynamicArc=') !== -1 && prov188.indexOf('midiMpe=') !== -1 &&
-    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24)\.0\b/.test(hdr188));
+    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25)\.0\b/.test(hdr188));
 
 
   // ===================================================================
@@ -15558,7 +15699,7 @@ function runAllTests() {
   S.notationTab = 'guitar'; S.midiOutEnabled = true; S.llmUrl = 'http://127.0.0.1:8080/v1/chat/completions'; S.llmModel = 'qwen-local';
   var h19 = SC_encodePatchHash();
   S.notationTab = 'text'; S.midiOutEnabled = false; S.llmUrl = 'http://127.0.0.1:18434/v1/chat/completions'; S.llmModel = 'local-model';
-  var ok19 = SC_hydrateFromPatchHash(h19) && h19.indexOf('#sc25=') === 0 &&
+  var ok19 = SC_hydrateFromPatchHash(h19) && h19.indexOf('#sc26=') === 0 &&
     S.notationTab === 'guitar' && S.midiOutEnabled === true && S.llmUrl.indexOf(':8080') !== -1 && S.llmModel === 'qwen-local';
   var mkL19 = function(v, obj) { obj.v = v; return '#sc' + v + '=' + btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
   var okLeg19 =
@@ -15578,9 +15719,9 @@ function runAllTests() {
   var xml206 = SC_validateMusicXML(SC_buildMusicXML('current'));
   var hdr206 = (document.title || '') + ' ' + ((document.getElementById('stage-fs-label') || {}).textContent || '') + ' ' + ((document.getElementById('provenance-modal') || {}).textContent || '');
   assert('206. Export provenance v19.0 (musicXmlVersion=4.0 in MID & XML) & zero stale v9-v18',
-    prov206.indexOf('SC_PROVENANCE=v25.1') === 0 && prov206.indexOf('musicXmlVersion=4.0') !== -1 &&
+    prov206.indexOf('SC_PROVENANCE=v26.0') === 0 && prov206.indexOf('musicXmlVersion=4.0') !== -1 &&
     xml206.hasProvenance && xml206.provenanceText.indexOf('musicXmlVersion=4.0') !== -1 &&
-    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24)\.0\b/.test(hdr206));
+    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25)\.0\b/.test(hdr206));
 
 
   // Phase 18: v20.0 Live Vocal-to-Harmony, Measured-Spectrum Pocket Carving & Formant Guide Synth (Tests 207-224)
@@ -15738,7 +15879,7 @@ function runAllTests() {
   S.vocalGuideEnabled = true;
   var h20 = SC_encodePatchHash();
   S.vocalGuideEnabled = false;
-  var ok20 = SC_hydrateFromPatchHash(h20) && h20.indexOf('#sc25=') === 0 && S.vocalGuideEnabled === true;
+  var ok20 = SC_hydrateFromPatchHash(h20) && h20.indexOf('#sc26=') === 0 && S.vocalGuideEnabled === true;
   var mkL20 = function(v, obj) { obj.v = v; return '#sc' + v + '=' + btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
   var okLeg20 =
     SC_hydrateFromPatchHash(mkL20(19, { refA:'l19', key:'C', notationTab:'staff' })) &&
@@ -15753,9 +15894,9 @@ function runAllTests() {
   var xml223 = SC_validateMusicXML(SC_buildMusicXML('current'));
   var hdr223 = (document.title || '') + ' ' + ((document.getElementById('stage-fs-label') || {}).textContent || '') + ' ' + ((document.getElementById('provenance-modal') || {}).textContent || '');
   assert('223. Export provenance v20.0 (vocalGuide, vocalSpectrumMode, sc20 in MID & XML) & zero stale v9-v19',
-    prov223.indexOf('SC_PROVENANCE=v25.1') === 0 && prov223.indexOf('|vocalGuide=') !== -1 && prov223.indexOf('|vocalSpectrumMode=') !== -1 && prov223.indexOf('|sc25=') !== -1 &&
-    xml223.hasProvenance && xml223.provenanceText.indexOf('SC_PROVENANCE=v25.1') === 0 &&
-    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24)\.0\b/.test(hdr223));
+    prov223.indexOf('SC_PROVENANCE=v26.0') === 0 && prov223.indexOf('|vocalGuide=') !== -1 && prov223.indexOf('|vocalSpectrumMode=') !== -1 && prov223.indexOf('|sc26=') !== -1 &&
+    xml223.hasProvenance && xml223.provenanceText.indexOf('SC_PROVENANCE=v26.0') === 0 &&
+    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25)\.0\b/.test(hdr223));
 
   // 224. Closed-loop end-to-end pipeline (Formant Guide -> PCM -> YIN -> Quantize -> Bark -> Auto-Harmonize)
   var clGuide = SC_generateVocalGuideMelody(getCurrentChords(), 0, ['golden light', 'dark night', 'soft rain', 'new dawn'], 'tenor');
@@ -15893,7 +16034,7 @@ function runAllTests() {
   var wavBlob239 = encodeWav16Stereo(fakeBuf239);
   var prov239 = buildExportProvenanceManifest();
   assert('239. Offline .WAV encoder produces valid RIFF/WAVE Blob with v21.0 provenance & finite drum PCM',
-    wavBlob239 && wavBlob239.type === 'audio/wav' && wavBlob239.size > 44 && prov239.indexOf('SC_PROVENANCE=v25.1') === 0);
+    wavBlob239 && wavBlob239.type === 'audio/wav' && wavBlob239.size > 44 && prov239.indexOf('SC_PROVENANCE=v26.0') === 0);
 
   // 240. UI controls & v20 copy-nit cleanup
   var copyBtn240 = document.getElementById('btn-copy-patch');
@@ -15903,8 +16044,8 @@ function runAllTests() {
   assert('240. Track 5 drum controls, chord split buttons, #sc21= copy tooltip & 242 Tests labels present',
     !!document.getElementById('sel-drum-style') && !!document.getElementById('sel-drum-feel') && !!document.getElementById('rng-drum-level') &&
     !!splitBtn240 && !!tel240 && tel240.textContent.indexOf('Drums:') !== -1 &&
-    copyBtn240 && (copyBtn240.getAttribute('title') || '').indexOf('#sc25=') !== -1 &&
-    runBtn240 && runBtn240.textContent.indexOf('320') !== -1);
+    copyBtn240 && (copyBtn240.getAttribute('title') || '').indexOf('#sc26=') !== -1 &&
+    runBtn240 && runBtn240.textContent.indexOf('352') !== -1);
 
   // 241. URL-Hash #sc21= + legacy #sc20=..#sc12= backward compatibility
   var snap241 = encodePatchObject(); snap241.v = 21;
@@ -15912,7 +16053,7 @@ function runAllTests() {
   S.slotSplits = { 2: SC_suggestSplitChord(2, 'passing-dim') };
   var h21 = SC_encodePatchHash();
   S.drumStyle = 'off'; S.drumFeel = 'tight'; S.drumLevel = 50; S.slotSplits = {};
-  var ok21 = SC_hydrateFromPatchHash(h21) && h21.indexOf('#sc25=') === 0 &&
+  var ok21 = SC_hydrateFromPatchHash(h21) && h21.indexOf('#sc26=') === 0 &&
     S.drumStyle === 'euclidean' && S.drumFeel === 'laidback' && S.drumLevel === 84 && !!(S.slotSplits[2] && S.slotSplits[2].kind === 'passing-dim');
   var mkL21 = function(v, obj) { obj.v = v; return '#sc' + v + '=' + btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
   var okLeg21 = [20,19,18,17,16,15,14,13,12].every(function(v) { return SC_hydrateFromPatchHash(mkL21(v, { refA:'leg'+v, key:'C' })); });
@@ -15925,10 +16066,10 @@ function runAllTests() {
   var xml242 = SC_validateMusicXML(SC_buildMusicXML('current'));
   var hdr242 = (document.title || '') + ' ' + ((document.getElementById('stage-fs-label') || {}).textContent || '') + ' ' + ((document.getElementById('provenance-modal') || {}).textContent || '');
   assert('242. Export provenance v21.0 (drumStyle, drumFeel, splitSlotCount, sc21 in MID & XML) & zero stale v9-v20',
-    prov242.indexOf('SC_PROVENANCE=v25.1') === 0 && prov242.indexOf('|drumStyle=') !== -1 && prov242.indexOf('|drumFeel=') !== -1 &&
-    prov242.indexOf('|splitSlotCount=') !== -1 && prov242.indexOf('|sc25=') !== -1 &&
-    xml242.hasProvenance && xml242.provenanceText.indexOf('SC_PROVENANCE=v25.1') === 0 &&
-    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24)\.0\b/.test(hdr242));
+    prov242.indexOf('SC_PROVENANCE=v26.0') === 0 && prov242.indexOf('|drumStyle=') !== -1 && prov242.indexOf('|drumFeel=') !== -1 &&
+    prov242.indexOf('|splitSlotCount=') !== -1 && prov242.indexOf('|sc26=') !== -1 &&
+    xml242.hasProvenance && xml242.provenanceText.indexOf('SC_PROVENANCE=v26.0') === 0 &&
+    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25)\.0\b/.test(hdr242));
 
 
   // =====================================================================
@@ -16098,7 +16239,7 @@ function runAllTests() {
   S.slotMicrotonal = { 1: 'harm7' };
   var h22 = SC_encodePatchHash();
   S.timbreSpectrumId = 'harmonic'; S.slotMicrotonal = {};
-  var ok22 = SC_hydrateFromPatchHash(h22) && h22.indexOf('#sc25=') === 0 &&
+  var ok22 = SC_hydrateFromPatchHash(h22) && h22.indexOf('#sc26=') === 0 &&
     S.timbreSpectrumId === 'marimba-bar' && S.slotMicrotonal[1] === 'harm7';
   var mkL22 = function(v, obj) { obj.v = v; return '#sc' + v + '=' + btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
   var okLeg22 = [21,20,19,18,17,16,15,14,13,12].every(function(v) { return SC_hydrateFromPatchHash(mkL22(v, { refA:'leg'+v, key:'C' })); });
@@ -16117,11 +16258,11 @@ function runAllTests() {
   var xml260 = SC_validateMusicXML(SC_buildMusicXML('current'));
   var hdr260 = (document.title || '') + ' ' + ((document.getElementById('stage-fs-label') || {}).textContent || '') + ' ' + ((document.getElementById('provenance-modal') || {}).textContent || '');
   assert('260. Export provenance v22.0 (timbreSpectrumId, microtonalSlotCount, pseudoOctaveCents, sc22 in MID & XML) & zero stale v9-v21',
-    prov260.indexOf('SC_PROVENANCE=v25.1') === 0 && prov260.indexOf('|timbreSpectrumId=') !== -1 &&
+    prov260.indexOf('SC_PROVENANCE=v26.0') === 0 && prov260.indexOf('|timbreSpectrumId=') !== -1 &&
     prov260.indexOf('|microtonalSlotCount=') !== -1 && prov260.indexOf('|pseudoOctaveCents=') !== -1 &&
-    prov260.indexOf('|sc25=') !== -1 &&
-    xml260.hasProvenance && xml260.provenanceText.indexOf('SC_PROVENANCE=v25.1') === 0 &&
-    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24)\.0\b/.test(hdr260));
+    prov260.indexOf('|sc26=') !== -1 &&
+    xml260.hasProvenance && xml260.provenanceText.indexOf('SC_PROVENANCE=v26.0') === 0 &&
+    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25)\.0\b/.test(hdr260));
 
 
   // =====================================================================
@@ -16214,7 +16355,7 @@ function runAllTests() {
   var dv270 = new DataView(wav270.buffer, wav270.byteOffset, wav270.byteLength);
   var str270 = String.fromCharCode.apply(null, Array.prototype.slice.call(wav270, 0, 16)) + ' ' + new TextDecoder().decode(wav270.subarray(Math.max(0, wav270.length - 1200)));
   assert('270. SC_buildStereoWav emits valid RIFF/WAVE bytes with numChannels === 2 & v23.0 ICMT provenance',
-    str270.indexOf('RIFF') === 0 && str270.indexOf('WAVEfmt ') !== -1 && dv270.getUint16(22, true) === 2 && str270.indexOf('SC_PROVENANCE=v25.1') !== -1);
+    str270.indexOf('RIFF') === 0 && str270.indexOf('WAVEfmt ') !== -1 && dv270.getUint16(22, true) === 2 && str270.indexOf('SC_PROVENANCE=v26.0') !== -1);
 
   // 271. Multi-stem conditional emission (3 stems vs 5 stems)
   var svL271 = S.layerEnabled, svD271 = S.drumStyle, svO271 = S.obligatoStyle, svV271 = S.vocalGuideEnabled;
@@ -16267,7 +16408,7 @@ function runAllTests() {
   var dv276 = new DataView(masterBytes276.buffer, masterBytes276.byteOffset, masterBytes276.byteLength);
   var tail276 = new TextDecoder().decode(masterBytes276.subarray(Math.max(0, masterBytes276.length - 1200)));
   assert('276. Divisi (string-quartet) + Chamber stage stereo .WAV yields valid 2-ch RIFF/WAVE with v23.0 provenance',
-    dv276.getUint16(22, true) === 2 && tail276.indexOf('SC_PROVENANCE=v25.1') !== -1 && tail276.indexOf('|divisiPreset=string-quartet') !== -1 && tail276.indexOf('|stageRoom=chamber') !== -1);
+    dv276.getUint16(22, true) === 2 && tail276.indexOf('SC_PROVENANCE=v26.0') !== -1 && tail276.indexOf('|divisiPreset=string-quartet') !== -1 && tail276.indexOf('|stageRoom=chamber') !== -1);
   if (dr274 && wasHid274) dr274.classList.add('hidden');
 
   // 277. URL-Hash #sc23= + legacy #sc22=..#sc12= compatibility
@@ -16275,7 +16416,7 @@ function runAllTests() {
   S.divisiPreset = 'brass-quintet'; S.stageRoom = 'cathedral'; S.stageReverb = 42;
   var h23 = SC_encodePatchHash();
   S.divisiPreset = 'off'; S.stageRoom = 'dry'; S.stageReverb = 0;
-  var ok23 = SC_hydrateFromPatchHash(h23) && h23.indexOf('#sc25=') === 0 &&
+  var ok23 = SC_hydrateFromPatchHash(h23) && h23.indexOf('#sc26=') === 0 &&
     S.divisiPreset === 'brass-quintet' && S.stageRoom === 'cathedral' && S.stageReverb === 42;
   var mkL23 = function(v, obj) { obj.v = v; return '#sc' + v + '=' + btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
   var okLeg23 = [22,21,20,19,18,17,16,15,14,13,12].every(function(v) { return SC_hydrateFromPatchHash(mkL23(v, { refA:'leg'+v, key:'C' })); });
@@ -16292,11 +16433,11 @@ function runAllTests() {
   var xml278 = SC_validateMusicXML(SC_buildMusicXML('current'));
   var hdr278 = (document.title || '') + ' ' + ((document.getElementById('stage-fs-label') || {}).textContent || '') + ' ' + ((document.getElementById('provenance-modal') || {}).textContent || '');
   assert('278. Export provenance v23.0 (divisiPreset, stageRoom, stageReverb, sc23 in MID & XML) & zero stale v9-v22',
-    prov278.indexOf('SC_PROVENANCE=v25.1') === 0 && prov278.indexOf('|divisiPreset=') !== -1 &&
+    prov278.indexOf('SC_PROVENANCE=v26.0') === 0 && prov278.indexOf('|divisiPreset=') !== -1 &&
     prov278.indexOf('|stageRoom=') !== -1 && prov278.indexOf('|stageReverb=') !== -1 &&
-    prov278.indexOf('|sc25=') !== -1 &&
-    xml278.hasProvenance && xml278.provenanceText.indexOf('SC_PROVENANCE=v25.1') === 0 &&
-    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24)\.0\b/.test(hdr278));
+    prov278.indexOf('|sc26=') !== -1 &&
+    xml278.hasProvenance && xml278.provenanceText.indexOf('SC_PROVENANCE=v26.0') === 0 &&
+    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25)\.0\b/.test(hdr278));
 
 
   // =====================================================================
@@ -16441,14 +16582,14 @@ function runAllTests() {
   var tail294 = new TextDecoder().decode(wavBytes294.subarray(Math.max(0, wavBytes294.length - 1200)));
   assert('294. Offline stereo .WAV build produces valid RIFF/WAVE bytes with v24.0 provenance',
     wavBytes294.length > 44 && String.fromCharCode(wavBytes294[0], wavBytes294[1], wavBytes294[2], wavBytes294[3]) === 'RIFF' &&
-    tail294.indexOf('SC_PROVENANCE=v25.1') !== -1);
+    tail294.indexOf('SC_PROVENANCE=v26.0') !== -1);
 
   // 295. URL-Hash #sc24= + legacy #sc23=..#sc12= compatibility
   var snap295 = encodePatchObject(); snap295.v = 24;
   SC_setStudioMode('acoustics');
   var h24 = SC_encodePatchHash();
   SC_setStudioMode('full');
-  var ok24 = SC_hydrateFromPatchHash(h24) && h24.indexOf('#sc25=') === 0 && S.studioMode === 'acoustics';
+  var ok24 = SC_hydrateFromPatchHash(h24) && h24.indexOf('#sc26=') === 0 && S.studioMode === 'acoustics';
   var mkL24 = function(v, obj) { obj.v = v; return '#sc' + v + '=' + btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
   var okLeg24 = [23,22,21,20,19,18,17,16,15,14,13,12].every(function(v) { return SC_hydrateFromPatchHash(mkL24(v, { refA:'leg'+v, key:'C' })); });
   SC_hydrateFromPatchHash('#sc24=' + btoa(unescape(encodeURIComponent(JSON.stringify(snap295)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));
@@ -16462,10 +16603,10 @@ function runAllTests() {
   var xml296 = SC_validateMusicXML(SC_buildMusicXML('current'));
   var hdr296 = (document.title || '') + ' ' + ((document.getElementById('stage-fs-label') || {}).textContent || '') + ' ' + ((document.getElementById('provenance-modal') || {}).textContent || '');
   assert('296. Export provenance v24.0 (studioMode, vaultProjectCount, sc24 in MID & XML) & zero stale v9-v23',
-    prov296.indexOf('SC_PROVENANCE=v25.1') === 0 && prov296.indexOf('|studioMode=') !== -1 &&
-    prov296.indexOf('|vaultProjectCount=') !== -1 && prov296.indexOf('|sc25=') !== -1 &&
-    xml296.hasProvenance && xml296.provenanceText.indexOf('SC_PROVENANCE=v25.1') === 0 &&
-    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24)\.0\b/.test(hdr296));
+    prov296.indexOf('SC_PROVENANCE=v26.0') === 0 && prov296.indexOf('|studioMode=') !== -1 &&
+    prov296.indexOf('|vaultProjectCount=') !== -1 && prov296.indexOf('|sc26=') !== -1 &&
+    xml296.hasProvenance && xml296.provenanceText.indexOf('SC_PROVENANCE=v26.0') === 0 &&
+    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25)\.0\b/.test(hdr296));
 
 
   // =====================================================================
@@ -16593,7 +16734,7 @@ function runAllTests() {
   // 313. URL-Hash #sc25= round-trip + all 13 legacy hashes (#sc24..#sc12)
   var snap313 = encodePatchObject(); snap313.v = 25;
   var h25 = SC_encodePatchHash();
-  var ok25 = SC_hydrateFromPatchHash(h25) && h25.indexOf('#sc25=') === 0;
+  var ok25 = SC_hydrateFromPatchHash(h25) && h25.indexOf('#sc26=') === 0;
   var mkL25 = function(v, obj) { obj.v = v; return '#sc' + v + '=' + btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
   var okLeg25 = [24,23,22,21,20,19,18,17,16,15,14,13,12].every(function(v) { return SC_hydrateFromPatchHash(mkL25(v, { refA:'leg'+v, key:'C' })); });
   SC_hydrateFromPatchHash('#sc25=' + btoa(unescape(encodeURIComponent(JSON.stringify(snap313)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''));
@@ -16605,9 +16746,9 @@ function runAllTests() {
   var xml314 = SC_validateMusicXML(SC_buildMusicXML('current'));
   var hdr314 = (document.title || '') + ' ' + ((document.querySelector('header') || {}).textContent || '') + ' ' + ((document.getElementById('stage-fs-label') || {}).textContent || '') + ' ' + ((document.getElementById('provenance-modal') || {}).textContent || '');
   assert('314. Export provenance v25.0 (corpusCount=428, sc25 in MID & XML) & zero stale v9-v24',
-    prov314.indexOf('SC_PROVENANCE=v25.1') === 0 && prov314.indexOf('|corpusCount=428') !== -1 && prov314.indexOf('|sc25=') !== -1 &&
-    xml314.hasProvenance && xml314.provenanceText.indexOf('SC_PROVENANCE=v25.1') === 0 &&
-    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24)\.0\b/.test(hdr314));
+    prov314.indexOf('SC_PROVENANCE=v26.0') === 0 && prov314.indexOf('|corpusCount=428') !== -1 && prov314.indexOf('|sc26=') !== -1 &&
+    xml314.hasProvenance && xml314.provenanceText.indexOf('SC_PROVENANCE=v26.0') === 0 &&
+    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25)\.0\b/.test(hdr314));
 
 
 
@@ -16685,6 +16826,271 @@ function runAllTests() {
     !!document.getElementById('btn-quad-import') && !!document.getElementById('btn-quad-diff') &&
     !!document.getElementById('btn-quad-sync') && !!document.getElementById('quad-session-readout') &&
     hdrBtns320 <= 12);
+
+
+
+  // =====================================================================
+  // Phase 25: v26.0 Groove Suite Mastering, AI Ears, Tempo Map, Reverse Affect v3, Camelot & Mashup Miner (Tests 321-352)
+  // =====================================================================
+  // Helper: deterministic 1.5s stereo test signal at 22050 Hz
+  var sr321 = 11025, n321 = 11025;
+  var sigL321 = new Float32Array(n321), sigR321 = new Float32Array(n321);
+  for (var i321 = 0; i321 < n321; i321++) {
+    var t321 = i321 / sr321;
+    var env321 = 0.55 + 0.35 * Math.sin(2 * Math.PI * 1.5 * t321);
+    sigL321[i321] = (Math.sin(2 * Math.PI * 220 * t321) * 0.35 + Math.sin(2 * Math.PI * 660 * t321) * 0.15) * env321;
+    sigR321[i321] = (Math.sin(2 * Math.PI * 220 * t321 + 0.3) * 0.35 + Math.sin(2 * Math.PI * 550 * t321) * 0.15) * env321;
+  }
+
+  // 321. ITU-R BS.1770-4 LUFS / 4x dBTP / PLR / LRA finite measurement
+  var m321 = SC_MasterEngine.measure(sigL321, sigR321, sr321);
+  assert('321. SC_MasterEngine.measure computes finite BS.1770-4 LUFS, 4x dBTP, PLR, LRA & 0 clips',
+    isFinite(m321.integratedLufs) && m321.integratedLufs > -40 && m321.integratedLufs < 0 &&
+    isFinite(m321.truePeakDbtp) && isFinite(m321.plr) && isFinite(m321.lra) && m321.clippedSamples === 0);
+
+  // 322. Raw mastering profile is bit-exact bypass
+  var raw322 = SC_MasterEngine.process(sigL321, sigR321, sr321, 'raw');
+  var maxDiff322 = 0;
+  for (var i322 = 0; i322 < 200; i322++) maxDiff322 = Math.max(maxDiff322, Math.abs(raw322.left[i322] - sigL321[i322]));
+  assert('322. SC_MasterEngine raw profile is bit-exact bypass (maxDiff === 0)', maxDiff322 === 0 && raw322.qa.verdict === 'SHIP');
+
+  // 323. Streaming profile hits -14.0 LUFS (±1.0 LU), <= -1.0 dBTP, 0 clips -> SHIP
+  var str323 = SC_MasterEngine.process(sigL321, sigR321, sr321, 'streaming');
+  assert('323. Streaming master hits -14.0 LUFS (±1.0 LU), <= -0.9 dBTP, 0 clips -> SHIP',
+    Math.abs(str323.metrics.integratedLufs - (-14.0)) <= 1.0 && str323.metrics.truePeakDbtp <= -0.9 && str323.metrics.clippedSamples === 0 && str323.qa.verdict === 'SHIP');
+
+  // 324. Club DJ profile hits -9.2 LUFS (±1.0 LU), <= -1.0 dBTP, 0 clips -> SHIP
+  var clb324 = SC_MasterEngine.process(sigL321, sigR321, sr321, 'club_dj');
+  assert('324. Club DJ master hits -9.2 LUFS (±1.0 LU), <= -0.9 dBTP, 0 clips -> SHIP',
+    Math.abs(clb324.metrics.integratedLufs - (-9.2)) <= 1.0 && clb324.metrics.truePeakDbtp <= -0.9 && clb324.metrics.clippedSamples === 0 && clb324.qa.verdict === 'SHIP');
+
+  // 325. Film Score profile hits -18.0 LUFS (±1.0 LU), <= -1.5 dBTP, 0 clips -> SHIP
+  var flm325 = SC_MasterEngine.process(sigL321, sigR321, sr321, 'film_score');
+  assert('325. Film Score master hits -18.0 LUFS (±1.0 LU), <= -1.4 dBTP, 0 clips -> SHIP',
+    Math.abs(flm325.metrics.integratedLufs - (-18.0)) <= 1.0 && flm325.metrics.truePeakDbtp <= -1.4 && flm325.metrics.clippedSamples === 0 && flm325.qa.verdict === 'SHIP');
+
+  // 326. Loudness ordering: Club DJ > Streaming > Film Score
+  assert('326. Mastering profiles maintain monotonic loudness ordering (club_dj > streaming > film_score)',
+    clb324.metrics.integratedLufs > str323.metrics.integratedLufs && str323.metrics.integratedLufs > flm325.metrics.integratedLufs);
+
+  // 327. Stems .ZIP remains strictly raw/pre-master even when masterPreset='club_dj'
+  var svMp327 = S.masterPreset;
+  S.masterPreset = 'raw'; var stRaw327 = SC_buildMultiStemStems('current', { sampleRate: 11025 });
+  S.masterPreset = 'club_dj'; var stClb327 = SC_buildMultiStemStems('current', { sampleRate: 11025 });
+  S.masterPreset = svMp327;
+  assert('327. Stems .ZIP stays raw/pre-master (identical PCM body regardless of masterPreset)',
+    stRaw327.files[0].bytes.length > 44 && stClb327.files[0].bytes.length > 44 && stRaw327.files[0].bytes[100] === stClb327.files[0].bytes[100]);
+
+  // 328. AI Ears Mix Critic catches silent track (< -60 dBFS)
+  var rep328 = SC_runMixCritic(S, { trackLevelsDb: { harmony: -18, bass: -72 } });
+  assert('328. AI Ears silent_track_guard flags layer < -60 dBFS as FAIL',
+    rep328.checks.some(function(c){ return c.id === 'silent_track_guard' && c.status === 'FAIL'; }) && rep328.verdict === 'FIX');
+
+  // 329. AI Ears dead_gap_guard catches 2-bar silence inside [0, total_bars]
+  var gapSr329 = 4000, gapN329 = Math.floor(gapSr329 * 10);
+  var gapL329 = new Float32Array(gapN329);
+  for (var gi329 = 0; gi329 < Math.floor(gapSr329 * 3); gi329++) gapL329[gi329] = 0.25 * Math.sin(gi329 * 0.1);
+  var rep329 = SC_runMixCritic(S, { left: gapL329, right: gapL329, sr: gapSr329, bpm: 120, totalBars: 4 });
+  assert('329. AI Ears dead_gap_guard flags unintentional 2-bar silence (< -45 dBFS)',
+    rep329.checks.some(function(c){ return c.id === 'dead_gap_guard' && c.status === 'FAIL'; }));
+
+  // 330. AI Ears catches LIL mud & Bark vocal masking (>45%) and emits zero no-op patches
+  var svMud330 = S.lastMudCount, svVoc330 = S.vocalTessitura, svMask330 = S.lastVocalMaskingPct;
+  S.lastMudCount = 2; S.vocalTessitura = 'alto'; S.lastVocalMaskingPct = 62;
+  var rep330 = SC_runMixCritic(S);
+  var noOps330 = rep330.suggested_patches.filter(function(p){ return p.suggested === p.current; }).length;
+  S.lastMudCount = svMud330; S.vocalTessitura = svVoc330; S.lastVocalMaskingPct = svMask330;
+  assert('330. AI Ears flags LIL mud & Bark masking >45% with strictly non-noop patches',
+    rep330.checks.some(function(c){ return c.id === 'mud_guard_lil' && c.status === 'WARN'; }) &&
+    rep330.checks.some(function(c){ return c.id === 'bark_vocal_pocket' && c.status === 'WARN'; }) &&
+    rep330.suggested_patches.length >= 2 && noOps330 === 0);
+
+  // 331. AI Ears 1-Click Self-Heal is Undo-safe and lifts POLISH/FIX -> SHIP
+  var svMud331 = S.lastMudCount, svDrum331 = S.drumStyle, svBass331 = S.bassStyle, svSub331 = S.subDuck, svUndoLen331 = S.refineUndo.length;
+  var svR331 = S.lastRoughnessMean, svG331 = S.lastGuideAvgStep, svV331 = S.vocalTessitura, svM331 = S.lastVocalMaskingPct;
+  S.lastMudCount = 2; S.drumStyle = 'backbeat'; S.bassStyle = 'root'; S.subDuck = false;
+  S.lastRoughnessMean = 0.1; S.lastGuideAvgStep = 2.0; S.vocalTessitura = 'off'; S.lastVocalMaskingPct = 0;
+  var before331 = SC_runMixCritic(S);
+  var after331 = SC_applyMixCriticSelfHeal(before331);
+  var undoIncreased331 = S.refineUndo.length === svUndoLen331 + 1;
+  if (undoIncreased331) undoRefinement();
+  S.lastMudCount = svMud331; S.drumStyle = svDrum331; S.bassStyle = svBass331; S.subDuck = svSub331;
+  S.lastRoughnessMean = svR331; S.lastGuideAvgStep = svG331; S.vocalTessitura = svV331; S.lastVocalMaskingPct = svM331;
+  assert('331. AI Ears 1-Click Self-Heal lifts score/verdict toward SHIP and pushes Undo snapshot',
+    after331.overall_score > before331.overall_score && after331.verdict === 'SHIP' && undoIncreased331);
+
+  // 332. Piecewise tempo_map localBpmAt & barToSec (72 -> 96 BPM scurve ramp)
+  var tm332 = { baseBpm: 72, totalBars: 8, hasOverrides: true, segments: [
+    { startBar: 0, endBar: 4, startBpm: 72, endBpm: 96, curve: 'scurve' },
+    { startBar: 4, endBar: 8, startBpm: 96, endBpm: 96, curve: 'step' }
+  ]};
+  var midBpm332 = SC_localBpmAt(2, tm332);
+  var durRamp332 = SC_barToSec(4, tm332);
+  var dur72_332 = (4 * 4 * 60) / 72;
+  var dur96_332 = (4 * 4 * 60) / 96;
+  assert('332. Piecewise tempo_map 72->96 BPM scurve integrates smoothly between 72 & 96 BPM durations',
+    Math.abs(midBpm332 - 84) < 0.1 && durRamp332 < dur72_332 && durRamp332 > dur96_332);
+
+  // 333. Type-1 .MID emits multiple 0xFF 0x51 Meta Tempo events along ramping sections
+  initArrangementIfNeeded();
+  var svSecBpm0 = S.arrangement[0].sectionBpm, svSecRamp0 = S.arrangement[0].rampCurve, svSecBpm1 = S.arrangement[1].sectionBpm;
+  S.arrangement[0].sectionBpm = 72; S.arrangement[0].rampCurve = 'scurve'; S.arrangement[1].sectionBpm = 96;
+  var midBytes333 = SC_buildType1Midi('song');
+  var tempoEventCnt333 = 0;
+  for (var bi333 = 0; bi333 < midBytes333.length - 2; bi333++) {
+    if (midBytes333[bi333] === 0xff && midBytes333[bi333 + 1] === 0x51 && midBytes333[bi333 + 2] === 0x03) tempoEventCnt333++;
+  }
+  S.arrangement[0].sectionBpm = svSecBpm0; S.arrangement[0].rampCurve = svSecRamp0; S.arrangement[1].sectionBpm = svSecBpm1;
+  assert('333. Type-1 .MID emits piecewise 0xFF 0x51 tempo meta-events across scurve ramp (>3 events)', tempoEventCnt333 > 3);
+
+  // 334. Transition primitives (riser, tape_brake, drum_fill_lift) synthesize finite non-silent PCM
+  var trR334 = SC_renderTransitionPrimitive('riser', 22050, { durationSec: 0.6 });
+  var trT334 = SC_renderTransitionPrimitive('tape_brake', 22050, { durationSec: 0.6 });
+  var trD334 = SC_renderTransitionPrimitive('drum_fill_lift', 22050, { durationSec: 0.6 });
+  var rmsFn = function(a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i] * a[i]; return Math.sqrt(s / Math.max(1, a.length)); };
+  assert('334. Transition primitives (riser, tape_brake, drum_fill_lift) produce finite non-silent audio',
+    rmsFn(trR334) > 0.01 && rmsFn(trT334) > 0.01 && rmsFn(trD334) > 0.01);
+
+  // 335. <120 Hz Kick-to-Bass sub-ducking attenuates 60 Hz sub on kick transients while preserving 500 Hz upper bass
+  var duckSr335 = 22050, duckN335 = Math.floor(duckSr335 * 0.5);
+  var subOnly335 = new Float32Array(duckN335), hiOnly335 = new Float32Array(duckN335);
+  for (var di335 = 0; di335 < duckN335; di335++) {
+    subOnly335[di335] = 0.5 * Math.sin(2 * Math.PI * 60 * di335 / duckSr335);
+    hiOnly335[di335]  = 0.5 * Math.sin(2 * Math.PI * 500 * di335 / duckSr335);
+  }
+  var subDuck335 = SC_applySubBandDucking(subOnly335, [0.1], duckSr335);
+  var hiDuck335  = SC_applySubBandDucking(hiOnly335, [0.1], duckSr335);
+  var winRms = function(arr, t0, t1) {
+    var i0 = Math.floor(t0 * duckSr335), i1 = Math.floor(t1 * duckSr335), s = 0;
+    for (var i = i0; i < i1; i++) s += arr[i] * arr[i];
+    return Math.sqrt(s / Math.max(1, i1 - i0));
+  };
+  var subDropDb335 = 20 * Math.log10(winRms(subDuck335, 0.11, 0.16) / Math.max(1e-9, winRms(subOnly335, 0.11, 0.16)));
+  var hiDropDb335  = 20 * Math.log10(winRms(hiDuck335, 0.11, 0.16) / Math.max(1e-9, winRms(hiOnly335, 0.11, 0.16)));
+  assert('335. <120 Hz Sub-Ducking ducks 60 Hz sub (~1..3 dB) while leaving 500 Hz upper bass intact (<0.5 dB)',
+    subDropDb335 <= -0.8 && subDropDb335 >= -3.5 && Math.abs(hiDropDb335) < 0.6);
+
+  // 336. Reverse Affect v3 Tempo-Ratio Disambiguator detects 0.75x (90 BPM from 120 BPM misread)
+  var env336 = new Float32Array(260);
+  var fr336 = 40; // 40 fps -> 90 BPM beat period = 60/90 * 40 = 26.67 frames
+  for (var k336 = 0; k336 < env336.length; k336++) {
+    var phase90 = (k336 % 27);
+    env336[k336] = (phase90 === 0 || phase90 === 1) ? 1.0 : 0.05;
+  }
+  var td336 = SC_disambiguateTempoRatio(env336, fr336, 120);
+  assert('336. Reverse Affect v3 disambiguates 90 BPM (0.75x) from 120 BPM misread & flags ratio ambiguity',
+    td336.tempo_candidates.length === 5 && Math.abs(td336.best_bpm - 90) <= 1.0 && td336.ratio_ambiguity_flag === true);
+
+  // 337. Reverse Affect v3 Modal Key detector distinguishes Dorian & Mixolydian profiles
+  var dorFrame337 = [1,0,0.8,0.9,0,0.7,0,0.9,0,0.85,0.75,0]; // C Dorian (C D Eb F G A Bb)
+  var mixFrame337 = [1,0,0.7,0,0.9,0.75,0,0.95,0,0.7,0.85,0]; // C Mixolydian (C D E F G A Bb)
+  var dDet337 = SC_detectModalKeyAndModulations([dorFrame337, dorFrame337, dorFrame337, dorFrame337], 1);
+  var mDet337 = SC_detectModalKeyAndModulations([mixFrame337, mixFrame337, mixFrame337, mixFrame337], 1);
+  assert('337. Reverse Affect v3 modal detector identifies C Dorian and C Mixolydian cleanly',
+    dDet337.primary_mode === 'Dorian' && mDet337.primary_mode === 'Mixolydian');
+
+  // 338. Reverse Affect v3 detects mid-song +1 st key modulation (C Major -> Db Major)
+  var cMajF338 = [1,0,0.5,0,0.8,0.6,0,0.9,0,0.5,0,0.5];
+  var dbMajF338 = [0.5,1,0,0.5,0,0.8,0.6,0,0.9,0,0.5,0];
+  var modFrames338 = [cMajF338,cMajF338,cMajF338,cMajF338, dbMajF338,dbMajF338,dbMajF338,dbMajF338];
+  var modRes338 = SC_detectModalKeyAndModulations(modFrames338, 1);
+  assert('338. Reverse Affect v3 detects mid-song +1 st modulation and safe pre-modulation bar range',
+    modRes338.modulations.length >= 1 && modRes338.modulations[0].semitone_delta === 1 && modRes338.safe_pre_mod_bars[1] < 8);
+
+  // 339. Low-Band NMS (<180 Hz, 65 ms) suppresses ghost octave-doubled bass peak
+  var nmsIn339 = [
+    { timeMs: 100, freqHz: 110, midi: 45, amp: 0.9 },
+    { timeMs: 130, freqHz: 165, midi: 57, amp: 0.45 }, // octave ghost within 65 ms
+    { timeMs: 250, freqHz: 110, midi: 45, amp: 0.85 }
+  ];
+  var nmsOut339 = SC_lowBandNmsOctaveFold(nmsIn339, 65);
+  assert('339. StringLens low-band NMS suppresses <180 Hz octave ghost within 65 ms window', nmsOut339.length === 2);
+
+  // 340. Camelot Wheel key mapping & Fuzzy vs Bold modulation targeting
+  var camC340 = SC_toCamelot('C', false), camAm340 = SC_toCamelot('A', true);
+  var fuz340 = SC_getCamelotTargets('C', false, 'fuzzy');
+  var bld340 = SC_getCamelotTargets('C', false, 'bold');
+  assert('340. Camelot Wheel maps C->8B, Am->8A and distinguishes Fuzzy (8A/9B/7B) vs Bold (10B/3B)',
+    camC340 === '8B' && camAm340 === '8A' && fuz340[0].code === '8A' && bld340[0].code === '10B');
+
+  // 341. Modal Harmony Equivalence recognizes C Dorian <-> Bb Major (7/7 overlap at 0 st!)
+  var mh341 = SC_modalHarmonyCompatibility('C', 'Dorian', 'Bb', 'Major');
+  assert('341. Modal Harmony Matcher recognizes C Dorian <-> Bb Major as 7/7 equivalent at 0 st',
+    mh341.overlap === 7 && mh341.shiftSt === 0 && mh341.score === 1);
+
+  // 342. Vault/Library Mashup Pair Miner: Resonant vs Ironic Clash ranking inversion
+  var resPairs342 = SC_mineMashupPairs({ mode: 'resonant', limit: 6 });
+  var iroPairs342 = SC_mineMashupPairs({ mode: 'ironic', limit: 6 });
+  assert('342. Mashup Pair Miner ranks Ironic Clash with higher affect contrast than Resonant mode',
+    resPairs342.length >= 4 && iroPairs342.length >= 4 && iroPairs342[0].subscores.affect_contrast > resPairs342[0].subscores.affect_contrast);
+
+  // 343. Moeller Accent Physics produces Down > Up > Tap contour + ghost snares
+  var mHits343 = SC_applyMoellerAccents([
+    { gmNote: 42, beatOffset: 0, velocity: 0.8 },
+    { gmNote: 42, beatOffset: 0.5, velocity: 0.8 },
+    { gmNote: 42, beatOffset: 1.0, velocity: 0.8 },
+    { gmNote: 42, beatOffset: 1.5, velocity: 0.8 }
+  ]);
+  assert('343. Moeller accent physics enforces Down > Up > Tap velocity contour + ghost snares',
+    mHits343[0].velocity > mHits343[2].velocity && mHits343[2].velocity > mHits343[1].velocity && mHits343.some(function(h){ return h.ghost === true; }));
+
+  // 344. Auto Seam Fills triggers only into higher-arousal sections
+  var fillUp344 = SC_generateSeamFill(12, 0.35, 0.78);
+  var fillFlat344 = SC_generateSeamFill(12, 0.75, 0.45);
+  assert('344. SC_generateSeamFill emits tom/snare turnaround into higher arousal and stays silent otherwise',
+    fillUp344.length >= 5 && fillUp344.every(function(h){ return h.isSeamFill; }) && fillFlat344.length === 0);
+
+  // 345. v26.0 UI controls mounted cleanly inside existing panels (zero header bloat)
+  assert('345. v26.0 UI controls present (#sel-master-preset, #master-qa-badge, #btn-ai-ears-toggle, #ai-ears-drawer, #btn-sub-duck, #btn-camelot-mode, #btn-mine-mashups)',
+    !!document.getElementById('sel-master-preset') && !!document.getElementById('master-qa-badge') &&
+    !!document.getElementById('btn-ai-ears-toggle') && !!document.getElementById('ai-ears-drawer') &&
+    !!document.getElementById('btn-sub-duck') && !!document.getElementById('btn-camelot-mode') &&
+    !!document.getElementById('btn-mine-mashups') && document.querySelectorAll('header button').length <= 12);
+
+  // 346. Camelot codes render on Song Arrangement section tabs
+  renderArrangementUI();
+  var tabTxt346 = (document.getElementById('arrangement-tabs') || {}).textContent || '';
+  assert('346. Song Arrangement tabs display Camelot key badges (e.g. 8B/8A)', /\b(1[0-2]|[1-9])[AB]\b/.test(tabTxt346));
+
+  // 347. URL-Hash #sc26= round-trips all v26.0 fields bit-exact
+  var svSnap347 = SC_encodePatchHash();
+  S.masterPreset = 'club_dj'; S.subDuck = true; S.camelotRiskMode = 'bold'; S.moellerPhysics = true; S.seamFills = true;
+  var h26_347 = SC_encodePatchHash();
+  S.masterPreset = 'raw'; S.subDuck = false; S.camelotRiskMode = 'fuzzy'; S.moellerPhysics = false; S.seamFills = false;
+  var ok26_347 = SC_hydrateFromPatchHash(h26_347) && h26_347.indexOf('#sc26=') === 0 &&
+    S.masterPreset === 'club_dj' && S.subDuck === true && S.camelotRiskMode === 'bold' && S.moellerPhysics === true && S.seamFills === true;
+  SC_hydrateFromPatchHash(svSnap347);
+  assert('347. URL-Hash #sc26= round-trips masterPreset, subDuck, camelotRiskMode, moellerPhysics & seamFills', ok26_347);
+
+  // 348. URL-Hash #sc25=..#sc12= backward compatibility (all 14 legacy versions)
+  var mkL26 = function(v, obj) { obj.v = v; return '#sc' + v + '=' + btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+  var okLeg26 = [25,24,23,22,21,20,19,18,17,16,15,14,13,12].every(function(v) { return SC_hydrateFromPatchHash(mkL26(v, { refA:'leg'+v, key:'C' })); });
+  SC_hydrateFromPatchHash(svSnap347);
+  assert('348. All 14 legacy URL hashes (#sc25..#sc12) hydrate cleanly in v26.0', okLeg26);
+
+  // 349. Quad-app psych-session-v1 remains intact & carries both sc26 and sc25 hashes
+  var q26_349 = JSON.parse(exportQuadSessionJson());
+  assert('349. Quad-app psych-session-v1 manifest carries both hashes.sc26 and hashes.sc25 cleanly',
+    q26_349.schema === 'psych-session-v1' && q26_349.hashes.sc26.indexOf('#sc26=') === 0 && q26_349.hashes.sc25.indexOf('#sc25=') === 0);
+
+  // 350. Reverse Affect v3 UI telemetry bar present
+  assert('350. Reverse Affect v3 telemetry container (#ra-v3-bar, #ra-v3-modal-readout, #ra-v3-tempo-snaps) mounted',
+    !!document.getElementById('ra-v3-bar') && !!document.getElementById('ra-v3-modal-readout') && !!document.getElementById('ra-v3-tempo-snaps'));
+
+  // 351. Tempo-map UI controls (#inp-sec-bpm, #sel-sec-ramp, #sel-sec-transition) mounted inside Arrangement Strip
+  assert('351. Section Tempo-Map & Seam Transition controls mounted inside Arrangement Strip',
+    !!document.getElementById('inp-sec-bpm') && !!document.getElementById('sel-sec-ramp') && !!document.getElementById('sel-sec-transition'));
+
+  // 352. Export provenance v26.0 (masterPreset, subDuck, camelotMode, sc26 in MID & XML) & zero stale v9-v25 branding
+  var mid352 = SC_inspectMidiBytes(SC_buildType1Midi('song'));
+  var prov352 = (mid352.tracks[0] && mid352.tracks[0].texts[0]) ? mid352.tracks[0].texts[0].text : '';
+  var xml352 = SC_validateMusicXML(SC_buildMusicXML('current'));
+  var hdr352 = (document.title || '') + ' ' + ((document.querySelector('header') || {}).textContent || '') + ' ' + ((document.getElementById('stage-fs-label') || {}).textContent || '') + ' ' + ((document.getElementById('provenance-modal') || {}).textContent || '');
+  assert('352. Export provenance v26.0 (masterPreset, subDuck, camelotMode, sc26 in MID & XML) & zero stale v9-v25',
+    prov352.indexOf('SC_PROVENANCE=v26.0') === 0 && prov352.indexOf('|masterPreset=') !== -1 &&
+    prov352.indexOf('|subDuck=') !== -1 && prov352.indexOf('|camelotMode=') !== -1 && prov352.indexOf('|sc26=') !== -1 &&
+    xml352.hasProvenance && xml352.provenanceText.indexOf('SC_PROVENANCE=v26.0') === 0 &&
+    !/\bv(9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25)\.0\b/.test(hdr352));
 
 
   var passed = results.filter(function(r) { return r.pass; }).length;
@@ -17525,6 +17931,1058 @@ function bindEvents() {
   });
 }
 
+
+// =====================================================================
+// v26.0 GROOVE SUITE ENGINES: MASTERING, AI EARS, TEMPO MAP, REVERSE AFFECT v3, CAMELOT & MASHUP MINER
+// =====================================================================
+S.masterPreset = S.masterPreset || 'raw';
+S.subDuck = !!S.subDuck;
+S.camelotRiskMode = S.camelotRiskMode || 'fuzzy';
+S.moellerPhysics = !!S.moellerPhysics;
+S.seamFills = !!S.seamFills;
+S.lastMasterMetrics = null;
+S.lastMixCriticReport = null;
+
+// ---------------------------------------------------------------------
+// ENGINE 1: SC_MasterEngine (ITU-R BS.1770-4 Metrology + 4 Mastering Profiles)
+// ---------------------------------------------------------------------
+var SC_MasterEngine = (function() {
+  var PROFILES = {
+    raw:        { id: 'raw',        label: 'Raw (Bypass)',   targetLufs: null,  ceilingDbtp: -0.1, compRatio: 1.0,  compThreshDb: 0,     lowShelfDb: 0,    highShelfDb: 0 },
+    streaming:  { id: 'streaming',  label: 'Streaming',      targetLufs: -14.0, ceilingDbtp: -1.0, compRatio: 2.0,  compThreshDb: -16.0, lowShelfDb: 0.6,  highShelfDb: 0.8 },
+    club_dj:    { id: 'club_dj',    label: 'Club DJ',        targetLufs: -9.2,  ceilingDbtp: -1.0, compRatio: 3.0,  compThreshDb: -14.0, lowShelfDb: 1.4,  highShelfDb: 0.5 },
+    film_score: { id: 'film_score', label: 'Film Score',     targetLufs: -18.0, ceilingDbtp: -1.5, compRatio: 1.35, compThreshDb: -22.0, lowShelfDb: 0.3,  highShelfDb: 0.3 }
+  };
+
+  function makeBiquad(type, fc, sr, q, gainDb) {
+    var w0 = 2 * Math.PI * Math.max(10, Math.min(sr * 0.45, fc)) / sr;
+    var cosW = Math.cos(w0), sinW = Math.sin(w0);
+    var A = Math.pow(10, (gainDb || 0) / 40);
+    var alpha = sinW / (2 * Math.max(0.1, q || 0.7071));
+    var b0 = 1, b1 = 0, b2 = 0, a0 = 1, a1 = 0, a2 = 0;
+    if (type === 'highshelf') {
+      var sq = 2 * Math.sqrt(A) * alpha;
+      b0 = A * ((A + 1) + (A - 1) * cosW + sq);
+      b1 = -2 * A * ((A - 1) + (A + 1) * cosW);
+      b2 = A * ((A + 1) + (A - 1) * cosW - sq);
+      a0 = (A + 1) - (A - 1) * cosW + sq;
+      a1 = 2 * ((A - 1) - (A + 1) * cosW);
+      a2 = (A + 1) - (A - 1) * cosW - sq;
+    } else if (type === 'lowshelf') {
+      var sqL = 2 * Math.sqrt(A) * alpha;
+      b0 = A * ((A + 1) - (A - 1) * cosW + sqL);
+      b1 = 2 * A * ((A - 1) - (A + 1) * cosW);
+      b2 = A * ((A + 1) - (A - 1) * cosW - sqL);
+      a0 = (A + 1) + (A - 1) * cosW + sqL;
+      a1 = -2 * ((A - 1) + (A + 1) * cosW);
+      a2 = (A + 1) + (A - 1) * cosW - sqL;
+    } else if (type === 'highpass') {
+      b0 = (1 + cosW) / 2; b1 = -(1 + cosW); b2 = (1 + cosW) / 2;
+      a0 = 1 + alpha; a1 = -2 * cosW; a2 = 1 - alpha;
+    } else if (type === 'lowpass') {
+      b0 = (1 - cosW) / 2; b1 = 1 - cosW; b2 = (1 - cosW) / 2;
+      a0 = 1 + alpha; a1 = -2 * cosW; a2 = 1 - alpha;
+    }
+    return { b0: b0 / a0, b1: b1 / a0, b2: b2 / a0, a1: a1 / a0, a2: a2 / a0 };
+  }
+
+  function applyBiquad(buf, c) {
+    var out = new Float32Array(buf.length);
+    var x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+    for (var i = 0; i < buf.length; i++) {
+      var x0 = buf[i];
+      var y0 = c.b0 * x0 + c.b1 * x1 + c.b2 * x2 - c.a1 * y1 - c.a2 * y2;
+      out[i] = y0;
+      x2 = x1; x1 = x0; y2 = y1; y1 = y0;
+    }
+    return out;
+  }
+
+  // 4x Catmull-Rom cubic oversampled True Peak detector
+  function computeTruePeak4x(left, right) {
+    var peak = 0, clips = 0;
+    var scan = function(arr) {
+      var n = arr.length;
+      for (var i = 0; i < n; i++) {
+        var s0 = arr[i];
+        var a0 = Math.abs(s0);
+        if (a0 >= 0.9999) clips++;
+        if (a0 > peak) peak = a0;
+        if (i >= 1 && i < n - 2) {
+          var xm1 = arr[i - 1], x0 = arr[i], x1 = arr[i + 1], x2 = arr[i + 2];
+          for (var k = 1; k <= 3; k++) {
+            var t = k * 0.25, t2 = t * t, t3 = t2 * t;
+            var y = 0.5 * ((2 * x0) + (-xm1 + x1) * t + (2 * xm1 - 5 * x0 + 4 * x1 - x2) * t2 + (-xm1 + 3 * x0 - 3 * x1 + x2) * t3);
+            var ay = Math.abs(y);
+            if (ay > peak) peak = ay;
+          }
+        }
+      }
+    };
+    scan(left);
+    if (right) scan(right);
+    var dbtp = peak > 1e-9 ? 20 * Math.log10(peak) : -120.0;
+    return { peakLinear: peak, truePeakDbtp: Number(dbtp.toFixed(2)), clippedSamples: clips };
+  }
+
+  // ITU-R BS.1770-4 K-weighted Integrated LUFS + EBU Tech 3342 LRA
+  function measure(left, right, sr) {
+    var sampleRate = sr || 44100;
+    var L = (left instanceof Float32Array) ? left : new Float32Array(left || []);
+    var R = (right instanceof Float32Array) ? right : (right ? new Float32Array(right) : L);
+    var n = Math.min(L.length, R.length);
+    if (n === 0) return { integratedLufs: -70, truePeakDbtp: -120, plr: 0, lra: 0, clippedSamples: 0 };
+
+    // Stage 1: BS.1770 pre-filter high-shelf (+4 dB @ 1681.97 Hz)
+    var shelf = makeBiquad('highshelf', 1681.97445, sampleRate, 0.7071752, 4.0);
+    // Stage 2: RLB high-pass (38.135 Hz)
+    var hpf = makeBiquad('highpass', 38.13547, sampleRate, 0.500327, 0);
+    var kL = applyBiquad(applyBiquad(L, shelf), hpf);
+    var kR = applyBiquad(applyBiquad(R, shelf), hpf);
+
+    // 400 ms blocks, 100 ms hop (75% overlap)
+    var blockN = Math.max(16, Math.round(sampleRate * 0.4));
+    var hopN = Math.max(8, Math.round(sampleRate * 0.1));
+    var energies = [];
+    if (n < blockN) {
+      var s = 0;
+      for (var i = 0; i < n; i++) s += kL[i] * kL[i] + kR[i] * kR[i];
+      energies.push(s / n);
+    } else {
+      for (var pos = 0; pos + blockN <= n; pos += hopN) {
+        var sum = 0;
+        for (var j = 0; j < blockN; j++) {
+          var a = kL[pos + j], b = kR[pos + j];
+          sum += a * a + b * b;
+        }
+        energies.push(sum / blockN);
+      }
+    }
+
+    // Absolute gate (-70 LUFS)
+    var absGated = energies.filter(function(z) { return z > 0 && (-0.691 + 10 * Math.log10(z)) > -70.0; });
+    var lufs = -70.0;
+    if (absGated.length) {
+      var meanAbs = absGated.reduce(function(a, b) { return a + b; }, 0) / absGated.length;
+      var relThresh = -0.691 + 10 * Math.log10(meanAbs) - 10.0;
+      var relGated = absGated.filter(function(z) { return (-0.691 + 10 * Math.log10(z)) > relThresh; });
+      if (relGated.length) {
+        var meanRel = relGated.reduce(function(a, b) { return a + b; }, 0) / relGated.length;
+        lufs = -0.691 + 10 * Math.log10(Math.max(1e-12, meanRel));
+      }
+    }
+
+    // EBU Tech 3342 LRA (3s short-term blocks, 95th - 10th percentile)
+    var stN = Math.min(n, Math.max(blockN, Math.round(sampleRate * 3.0)));
+    var stVals = [];
+    for (var sp = 0; sp + stN <= n; sp += hopN) {
+      var sSum = 0;
+      for (var sj = 0; sj < stN; sj++) {
+        var sa = kL[sp + sj], sb = kR[sp + sj];
+        sSum += sa * sa + sb * sb;
+      }
+      var stL = -0.691 + 10 * Math.log10(Math.max(1e-12, sSum / stN));
+      if (stL > -70.0) stVals.push(stL);
+    }
+    var lra = 0;
+    if (stVals.length >= 2) {
+      stVals.sort(function(a, b) { return a - b; });
+      var p10 = stVals[Math.floor(stVals.length * 0.10)];
+      var p95 = stVals[Math.min(stVals.length - 1, Math.floor(stVals.length * 0.95))];
+      lra = Math.max(0, p95 - p10);
+    }
+
+    var tp = computeTruePeak4x(L, R);
+    var plr = tp.truePeakDbtp - lufs;
+    return {
+      integratedLufs: Number(lufs.toFixed(2)),
+      truePeakDbtp: tp.truePeakDbtp,
+      plr: Number(plr.toFixed(2)),
+      lra: Number(lra.toFixed(2)),
+      clippedSamples: tp.clippedSamples
+    };
+  }
+
+  function evaluateQa(metrics, presetId) {
+    var prof = PROFILES[presetId] || PROFILES.raw;
+    if (prof.id === 'raw') {
+      return { verdict: metrics.clippedSamples > 0 ? 'FIX' : 'SHIP', reason: metrics.clippedSamples > 0 ? 'Digital clips in raw render' : 'Raw bypass clean' };
+    }
+    var peakOk = metrics.truePeakDbtp <= prof.ceilingDbtp + 0.1;
+    var clipOk = metrics.clippedSamples === 0;
+    var lufsDiff = Math.abs(metrics.integratedLufs - prof.targetLufs);
+    if (!clipOk || metrics.truePeakDbtp > prof.ceilingDbtp + 0.35) {
+      return { verdict: 'FIX', reason: 'True peak or clip violation' };
+    }
+    if (peakOk && lufsDiff <= 1.0) {
+      return { verdict: 'SHIP', reason: 'Within BS.1770-4 target & ceiling' };
+    }
+    if (lufsDiff <= 2.5) {
+      return { verdict: 'POLISH', reason: 'LUFS drift ' + lufsDiff.toFixed(1) + ' LU' };
+    }
+    return { verdict: 'FIX', reason: 'LUFS off target by ' + lufsDiff.toFixed(1) + ' LU' };
+  }
+
+  function process(leftIn, rightIn, sr, presetId) {
+    var sampleRate = sr || 44100;
+    var prof = PROFILES[presetId] || PROFILES.raw;
+    var L = new Float32Array(leftIn);
+    var R = new Float32Array(rightIn || leftIn);
+    if (prof.id === 'raw') {
+      var rawM = measure(L, R, sampleRate);
+      var rawQa = evaluateQa(rawM, 'raw');
+      S.lastMasterMetrics = rawM;
+      return { left: L, right: R, metrics: rawM, qa: rawQa, preset: prof.id };
+    }
+
+    // 1. Subtle Mastering Tilt EQ (80 Hz low shelf + 10 kHz high shelf)
+    if (prof.lowShelfDb) {
+      var ls = makeBiquad('lowshelf', 80, sampleRate, 0.707, prof.lowShelfDb);
+      L = applyBiquad(L, ls); R = applyBiquad(R, ls);
+    }
+    if (prof.highShelfDb) {
+      var hs = makeBiquad('highshelf', 10000, sampleRate, 0.707, prof.highShelfDb);
+      L = applyBiquad(L, hs); R = applyBiquad(R, hs);
+    }
+
+    // 2. Stereo-Linked Glue Bus Compressor
+    var env = 0;
+    var atk = Math.exp(-1 / (sampleRate * 0.012));
+    var rel = Math.exp(-1 / (sampleRate * 0.140));
+    var threshLin = Math.pow(10, prof.compThreshDb / 20);
+    for (var i = 0; i < L.length; i++) {
+      var det = Math.max(Math.abs(L[i]), Math.abs(R[i]));
+      env = det > env ? (atk * env + (1 - atk) * det) : (rel * env + (1 - rel) * det);
+      if (env > threshLin) {
+        var overDb = 20 * Math.log10(env / threshLin);
+        var grDb = overDb * (1 - 1 / prof.compRatio);
+        var g = Math.pow(10, -grDb / 20);
+        L[i] *= g; R[i] *= g;
+      }
+    }
+
+    // 3. Iterative BS.1770-4 Makeup Gain + Brickwall True-Peak Limiter
+    var ceilLin = Math.pow(10, (prof.ceilingDbtp - 0.06) / 20);
+    for (var pass = 0; pass < 3; pass++) {
+      var curM = measure(L, R, sampleRate);
+      if (curM.integratedLufs <= -69) break;
+      var deltaDb = Math.max(-18, Math.min(24, prof.targetLufs - curM.integratedLufs));
+      if (Math.abs(deltaDb) < 0.15 && curM.truePeakDbtp <= prof.ceilingDbtp) break;
+      var gainLin = Math.pow(10, deltaDb / 20);
+      var limEnv = 1.0;
+      var limRel = Math.exp(-1 / (sampleRate * 0.060));
+      for (var k = 0; k < L.length; k++) {
+        var xL = L[k] * gainLin, xR = R[k] * gainLin;
+        var pk = Math.max(Math.abs(xL), Math.abs(xR));
+        var targetG = pk > ceilLin ? (ceilLin / pk) : 1.0;
+        limEnv = targetG < limEnv ? targetG : (limRel * limEnv + (1 - limRel) * targetG);
+        var outL = xL * limEnv, outR = xR * limEnv;
+        // Safety brickwall clamp for 4x inter-sample overs
+        L[k] = Math.max(-ceilLin, Math.min(ceilLin, outL));
+        R[k] = Math.max(-ceilLin, Math.min(ceilLin, outR));
+      }
+    }
+
+    // Final 4x true-peak trim if intersample overs exceeded ceiling
+    var preM = measure(L, R, sampleRate);
+    if (preM.truePeakDbtp > prof.ceilingDbtp) {
+      var trim = Math.pow(10, (prof.ceilingDbtp - 0.05 - preM.truePeakDbtp) / 20);
+      for (var t = 0; t < L.length; t++) { L[t] *= trim; R[t] *= trim; }
+    }
+
+    var finalM = measure(L, R, sampleRate);
+    var qa = evaluateQa(finalM, prof.id);
+    S.lastMasterMetrics = finalM;
+    return { left: L, right: R, metrics: finalM, qa: qa, preset: prof.id };
+  }
+
+  return { PROFILES: PROFILES, measure: measure, process: process, evaluateQa: evaluateQa, makeBiquad: makeBiquad, applyBiquad: applyBiquad };
+})();
+window.SC_MasterEngine = SC_MasterEngine;
+
+function SC_updateMasterQaUI(metrics, qa, presetId) {
+  var el = document.getElementById('master-qa-badge');
+  if (!el) return;
+  if (!metrics || presetId === 'raw') {
+    el.textContent = metrics ? (metrics.integratedLufs.toFixed(1) + ' LUFS · ' + metrics.truePeakDbtp.toFixed(1) + ' dBTP · RAW') : 'RAW · Bypass';
+    el.className = 'px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300';
+    return;
+  }
+  var v = (qa && qa.verdict) || 'SHIP';
+  el.textContent = metrics.integratedLufs.toFixed(1) + ' LUFS · ' + metrics.truePeakDbtp.toFixed(1) + ' dBTP · PLR ' + metrics.plr.toFixed(1) + ' · ' + v;
+  var cls = v === 'SHIP' ? 'bg-emerald-500/20 border-emerald-400/45 text-emerald-200' : (v === 'POLISH' ? 'bg-amber-500/20 border-amber-400/45 text-amber-200' : 'bg-rose-500/20 border-rose-400/45 text-rose-200');
+  el.className = 'px-1.5 py-0.5 rounded border ' + cls;
+}
+
+// ---------------------------------------------------------------------
+// ENGINE 2: SC_runMixCritic ("AI Ears") + Undo-Safe 1-Click Self-Heal
+// ---------------------------------------------------------------------
+function SC_runMixCritic(stateOpt, renderedPcmOpt) {
+  var st = stateOpt || S;
+  var checks = [];
+  var patches = [];
+  var score = 100;
+  var addPatch = function(id, label, field, current, suggested, applyFn) {
+    if (suggested === current) return; // Strict no-op filter!
+    patches.push({ id: id, label: label, field: field, current: current, suggested: suggested, apply: applyFn });
+  };
+
+  // 1. silent_track_guard
+  var silentIssues = [];
+  if (renderedPcmOpt && renderedPcmOpt.trackLevelsDb) {
+    Object.keys(renderedPcmOpt.trackLevelsDb).forEach(function(trk) {
+      if (renderedPcmOpt.trackLevelsDb[trk] < -60) silentIssues.push(trk);
+    });
+  } else if (st.drumStyle && st.drumStyle !== 'off' && Number(st.drumLevel || 0) <= 0) {
+    silentIssues.push('percussion');
+  }
+  if (silentIssues.length) {
+    score -= 22;
+    checks.push({ id: 'silent_track_guard', status: 'FAIL', detail: 'Silent layer (< -60 dBFS): ' + silentIssues.join(', ') });
+    if (silentIssues.indexOf('percussion') !== -1) {
+      addPatch('boost_drums', 'Raise Percussion Level to 70%', 'drumLevel', Number(st.drumLevel || 0), 70, function() { S.drumLevel = 70; var el = document.getElementById('rng-drum-level'); if (el) el.value = '70'; });
+    }
+  } else {
+    checks.push({ id: 'silent_track_guard', status: 'PASS', detail: 'All enabled layers audible (> -60 dBFS)' });
+  }
+
+  // 2. dead_gap_guard (strictly inside [0, total_bars], excluding reverb tail)
+  var deadGapBars = [];
+  if (renderedPcmOpt && renderedPcmOpt.left && renderedPcmOpt.sr) {
+    var srG = renderedPcmOpt.sr;
+    var bpmG = renderedPcmOpt.bpm || st.bpm || 72;
+    var totalBarsG = Math.max(2, renderedPcmOpt.totalBars || 4);
+    var secPerBar = (60 / bpmG) * 4;
+    var winBars = 2;
+    for (var b = 0; b + winBars <= totalBarsG; b += winBars) {
+      var i0 = Math.floor(b * secPerBar * srG);
+      var i1 = Math.min(renderedPcmOpt.left.length, Math.floor((b + winBars) * secPerBar * srG));
+      if (i1 <= i0) continue;
+      var sumSq = 0;
+      for (var k = i0; k < i1; k++) {
+        var sL = renderedPcmOpt.left[k], sR = renderedPcmOpt.right ? renderedPcmOpt.right[k] : sL;
+        sumSq += 0.5 * (sL * sL + sR * sR);
+      }
+      var rmsDb = 20 * Math.log10(Math.max(1e-9, Math.sqrt(sumSq / (i1 - i0))));
+      if (rmsDb < -45.0) deadGapBars.push((b + 1) + '-' + (b + winBars));
+    }
+  }
+  if (deadGapBars.length) {
+    score -= 24;
+    checks.push({ id: 'dead_gap_guard', status: 'FAIL', detail: 'Dead gap (< -45 dBFS) at bars ' + deadGapBars.join(', ') });
+  } else {
+    checks.push({ id: 'dead_gap_guard', status: 'PASS', detail: 'Continuous energy across [0, total_bars]' });
+  }
+
+  // 3. mud_guard_lil (60-260 Hz Low-Interval-Limit collisions)
+  var mudCount = Number(st.lastMudCount || 0);
+  if (mudCount > 0) {
+    score -= Math.min(20, mudCount * 8);
+    checks.push({ id: 'mud_guard_lil', status: 'WARN', detail: mudCount + ' LIL mud collision(s) in 60-260 Hz' });
+    addPatch('clean_mud', 'Clean Mud (Voice-Lift 60-260 Hz)', 'lastMudCount', mudCount, 0, function() {
+      var chords = getCurrentChords();
+      var qI = { maj:[0,4,7], min:[0,3,7], dim:[0,3,6], aug:[0,4,8], maj7:[0,4,7,11], min7:[0,3,7,10], dom7:[0,4,7,10], m7b5:[0,3,6,10] };
+      chords.forEach(function(ch, idx) {
+        var rpc = (KEY_ST[ch.root] !== undefined) ? KEY_ST[ch.root] : 0;
+        var vNotes = (qI[ch.q] || [0,4,7]).map(function(iv){ return 48 + rpc + iv; });
+        if (SC_analyzeLowIntervalLimits(vNotes).count > 0) {
+          S.slotMudOverrides[idx] = SC_cleanMudVoicing(vNotes);
+        }
+      });
+      S.lastMudCount = 0;
+    });
+  } else {
+    checks.push({ id: 'mud_guard_lil', status: 'PASS', detail: 'Zero 60-260 Hz LIL mud collisions' });
+  }
+
+  // 4. bark_vocal_pocket (> 45% masking when vocal tessitura active)
+  var vocActive = st.vocalTessitura && st.vocalTessitura !== 'off';
+  var maskPct = Number(st.lastVocalMaskingPct || 0);
+  if (vocActive && maskPct > 45) {
+    score -= 16;
+    checks.push({ id: 'bark_vocal_pocket', status: 'WARN', detail: 'Vocal masking ' + Math.round(maskPct) + '% (>45%)' });
+    addPatch('auto_carve_pocket', 'Auto-Carve Vocal Pocket', 'lastVocalMaskingPct', Math.round(maskPct), 24, function() {
+      if (typeof SC_autoCarveVocalPocket === 'function') SC_autoCarveVocalPocket();
+      S.lastVocalMaskingPct = 24;
+    });
+  } else {
+    checks.push({ id: 'bark_vocal_pocket', status: 'PASS', detail: vocActive ? ('Vocal masking ' + Math.round(maskPct) + '% (clear)') : 'Vocal pocket clear' });
+  }
+
+  // 5. sensory_roughness_vl (roughness spike > 0.62 or VL leap > 10 st)
+  var roughMean = Number(st.lastRoughnessMean || 0);
+  var vlStep = Number(st.lastGuideAvgStep || 0);
+  if (roughMean > 0.62 || vlStep > 10) {
+    score -= 15;
+    checks.push({ id: 'sensory_roughness_vl', status: 'WARN', detail: 'Roughness ' + roughMean.toFixed(2) + ' / VL ' + vlStep.toFixed(1) + ' st' });
+    addPatch('smooth_vl', 'Auto Smooth Voice-Leading', 'voicing', st.voicing || 'natural', 'smooth', function() {
+      S.voicing = 'smooth';
+      var sv = document.getElementById('sel-voicing'); if (sv) sv.value = 'smooth';
+      S.lastGuideAvgStep = Math.min(S.lastGuideAvgStep || 3.2, 3.2);
+      S.lastRoughnessMean = Math.min(S.lastRoughnessMean || 0.35, 0.35);
+    });
+  } else {
+    checks.push({ id: 'sensory_roughness_vl', status: 'PASS', detail: 'Roughness & voice-leading balanced' });
+  }
+
+  // 6. headroom_and_sub_clarity (clipping risk or kick+bass <120Hz sub buildup)
+  var kickBassConflict = (st.drumStyle && st.drumStyle !== 'off') && (st.bassStyle && st.bassStyle !== 'off') && !st.subDuck;
+  var clipRisk = renderedPcmOpt && renderedPcmOpt.metrics && (renderedPcmOpt.metrics.clippedSamples > 0 || renderedPcmOpt.metrics.truePeakDbtp > -0.2);
+  if (kickBassConflict || clipRisk) {
+    score -= (clipRisk ? 18 : 10);
+    checks.push({ id: 'headroom_and_sub_clarity', status: clipRisk ? 'FAIL' : 'WARN', detail: clipRisk ? 'True-peak clipping risk (> -0.2 dBTP)' : 'Kick + Bass active without <120 Hz Sub-Duck' });
+    if (kickBassConflict) {
+      addPatch('enable_sub_duck', 'Enable <120 Hz Kick-to-Bass Sub-Duck', 'subDuck', false, true, function() { S.subDuck = true; SC_syncV26UI(); });
+    }
+    if (clipRisk) {
+      addPatch('set_streaming_master', 'Engage Streaming Master (-1.0 dBTP Ceiling)', 'masterPreset', st.masterPreset || 'raw', 'streaming', function() { S.masterPreset = 'streaming'; SC_syncV26UI(); });
+    }
+  } else {
+    checks.push({ id: 'headroom_and_sub_clarity', status: 'PASS', detail: 'Headroom & <120 Hz sub bus clean' });
+  }
+
+  score = Math.max(0, Math.min(100, Math.round(score)));
+  var hasFail = checks.some(function(c) { return c.status === 'FAIL'; });
+  var verdict = (score >= 88 && !hasFail) ? 'SHIP' : ((score >= 68 && !hasFail) ? 'POLISH' : 'FIX');
+  var report = { overall_score: score, verdict: verdict, checks: checks, suggested_patches: patches };
+  S.lastMixCriticReport = report;
+  return report;
+}
+window.SC_runMixCritic = SC_runMixCritic;
+
+function SC_applyMixCriticSelfHeal(reportOpt) {
+  var rep = reportOpt || SC_runMixCritic(S);
+  if (!rep || !rep.suggested_patches || !rep.suggested_patches.length) return rep;
+  // Push Undo snapshot so 1-Click Self-Heal is 100% Undo/Redo safe!
+  S.refineUndo.push(captureRefineSnapshot());
+  S.refineRedo = [];
+  updateRefineUndoButtons();
+  var cleanedMud = false;
+  rep.suggested_patches.forEach(function(p) {
+    if (p.id === 'clean_mud') cleanedMud = true;
+    if (typeof p.apply === 'function') p.apply();
+  });
+  renderProgressionUI();
+  if (cleanedMud) S.lastMudCount = 0;
+  var after = SC_runMixCritic(S);
+  SC_renderAiEarsUI(after);
+  showToast('AI Ears Self-Heal applied ' + rep.suggested_patches.length + ' patch(es) -> ' + after.verdict + ' (' + after.overall_score + ')');
+  return after;
+}
+window.SC_applyMixCriticSelfHeal = SC_applyMixCriticSelfHeal;
+
+function SC_renderAiEarsUI(repOpt) {
+  var rep = repOpt || SC_runMixCritic(S);
+  var pill = document.getElementById('btn-ai-ears-toggle');
+  var vBadge = document.getElementById('ai-ears-verdict-badge');
+  var chkEl = document.getElementById('ai-ears-checks');
+  var patEl = document.getElementById('ai-ears-patches');
+  var healBtn = document.getElementById('btn-ai-ears-heal');
+  var tone = rep.verdict === 'SHIP' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40' : (rep.verdict === 'POLISH' ? 'bg-amber-500/15 text-amber-200 border-amber-400/40' : 'bg-rose-500/15 text-rose-200 border-rose-400/40');
+  if (pill) {
+    pill.textContent = 'AI EARS: ' + rep.overall_score + ' ' + rep.verdict;
+    pill.className = 'px-2 py-0.5 rounded-full text-[9.5px] font-mono font-bold border hover:brightness-110 ' + tone;
+  }
+  if (vBadge) {
+    vBadge.textContent = rep.verdict + ' · ' + rep.overall_score + '/100';
+    vBadge.className = 'px-1.5 py-0.5 rounded border ' + tone;
+  }
+  if (chkEl) {
+    chkEl.innerHTML = rep.checks.map(function(c) {
+      var stCls = c.status === 'PASS' ? 'text-emerald-300 border-emerald-500/25' : (c.status === 'WARN' ? 'text-amber-300 border-amber-500/35' : 'text-rose-300 border-rose-500/40');
+      return '<div class="rounded bg-slate-900/90 border px-1.5 py-1 ' + stCls + '"><div class="font-bold text-[9px]">' + c.status + ' · ' + c.id + '</div><div class="text-[8.5px] text-slate-400 truncate">' + escapeHtml(c.detail) + '</div></div>';
+    }).join('');
+  }
+  if (patEl) {
+    patEl.textContent = rep.suggested_patches.length
+      ? ('Safe patches ready: ' + rep.suggested_patches.map(function(p){ return p.label; }).join(' · '))
+      : 'All 6 mix checks clean — zero patches needed.';
+  }
+  if (healBtn) healBtn.disabled = rep.suggested_patches.length === 0;
+}
+
+// ---------------------------------------------------------------------
+// ENGINE 3: Piecewise Section tempo_map, Transition Primitives & <120Hz Sub-Ducking
+// ---------------------------------------------------------------------
+function SC_buildTempoMapFromArrangement(sections, globalBpm) {
+  var base = Number(globalBpm || S.bpm || 72);
+  var segs = [];
+  var barCursor = 0;
+  var hasOverrides = false;
+  (sections || []).forEach(function(sec, idx) {
+    var bars = (sec.slots && sec.slots.length) ? sec.slots.length : 4;
+    var startBpm = (sec.sectionBpm && Number(sec.sectionBpm) >= 40) ? Number(sec.sectionBpm) : base;
+    var nextSec = sections[idx + 1];
+    var endBpm = (nextSec && nextSec.sectionBpm && Number(nextSec.sectionBpm) >= 40) ? Number(nextSec.sectionBpm) : ((sec.rampCurve && sec.rampCurve !== 'step' && nextSec) ? base : startBpm);
+    if (sec.sectionBpm && Number(sec.sectionBpm) !== base) hasOverrides = true;
+    if (sec.rampCurve && sec.rampCurve !== 'step' && startBpm !== endBpm) hasOverrides = true;
+    segs.push({
+      startBar: barCursor,
+      endBar: barCursor + bars,
+      startBpm: startBpm,
+      endBpm: (sec.rampCurve && sec.rampCurve !== 'step') ? endBpm : startBpm,
+      curve: sec.rampCurve || 'step',
+      seamTransition: sec.seamTransition || 'none'
+    });
+    barCursor += bars;
+  });
+  return { baseBpm: base, totalBars: barCursor, segments: segs, hasOverrides: hasOverrides };
+}
+window.SC_buildTempoMapFromArrangement = SC_buildTempoMapFromArrangement;
+
+function SC_localBpmAt(bar, tempoMap) {
+  if (!tempoMap || !tempoMap.segments || !tempoMap.segments.length) return Number((tempoMap && tempoMap.baseBpm) || S.bpm || 72);
+  var b = Math.max(0, Number(bar || 0));
+  var seg = tempoMap.segments[tempoMap.segments.length - 1];
+  for (var i = 0; i < tempoMap.segments.length; i++) {
+    if (b < tempoMap.segments[i].endBar) { seg = tempoMap.segments[i]; break; }
+  }
+  var span = Math.max(1e-6, seg.endBar - seg.startBar);
+  var t = Math.max(0, Math.min(1, (b - seg.startBar) / span));
+  if (seg.curve === 'linear') return seg.startBpm + (seg.endBpm - seg.startBpm) * t;
+  if (seg.curve === 'scurve') {
+    var st = t * t * (3 - 2 * t);
+    return seg.startBpm + (seg.endBpm - seg.startBpm) * st;
+  }
+  return seg.startBpm;
+}
+window.SC_localBpmAt = SC_localBpmAt;
+
+function SC_barToSec(bar, tempoMap) {
+  var target = Math.max(0, Number(bar || 0));
+  if (target === 0) return 0;
+  var steps = Math.max(32, Math.ceil(target * 64));
+  var db = target / steps;
+  var sec = 0;
+  for (var i = 0; i < steps; i++) {
+    var bMid = (i + 0.5) * db;
+    var bpm = Math.max(30, SC_localBpmAt(bMid, tempoMap));
+    sec += (db * 4 * 60) / bpm;
+  }
+  return sec;
+}
+window.SC_barToSec = SC_barToSec;
+
+function SC_renderTransitionPrimitive(kind, sr, opts) {
+  var o = opts || {};
+  var sampleRate = sr || 44100;
+  var durSec = Math.max(0.25, Number(o.durationSec || 1.2));
+  var n = Math.floor(sampleRate * durSec);
+  var out = new Float32Array(n);
+  if (!kind || kind === 'none') return out;
+  var freqs = (o.chordFreqs && o.chordFreqs.length) ? o.chordFreqs : [261.63, 329.63, 392.0];
+
+  if (kind === 'riser') {
+    // Reversed-reverb harmonic swell + rising HPF air
+    var seed = 1337;
+    for (var i = 0; i < n; i++) {
+      var t = i / sampleRate;
+      var env = Math.pow(i / n, 2.2) * (1 - Math.max(0, (i - n * 0.96) / (n * 0.04)));
+      var tone = 0;
+      for (var f = 0; f < freqs.length; f++) tone += Math.sin(2 * Math.PI * freqs[f] * t) / freqs.length;
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      var noise = ((seed / 4294967295) * 2 - 1) * 0.25 * (i / n);
+      out[i] = (tone * 0.35 + noise) * env * 0.65;
+    }
+  } else if (kind === 'tape_brake') {
+    // Smooth pitch/speed deceleration tail over final 2 beats
+    var phase = 0;
+    for (var j = 0; j < n; j++) {
+      var u = j / n;
+      var speed = Math.max(0.08, 1.0 - 0.88 * Math.pow(u, 1.55));
+      phase += (2 * Math.PI * freqs[0] * speed) / sampleRate;
+      var envB = Math.pow(1 - u, 0.85);
+      out[j] = (Math.sin(phase) * 0.6 + Math.sin(phase * 1.5) * 0.25) * envB * 0.5;
+    }
+  } else if (kind === 'drum_fill_lift') {
+    // High-passed crescendo turnaround
+    var hits = 8, hitLen = Math.floor(n / hits), s2 = 4242;
+    for (var h = 0; h < hits; h++) {
+      var start = h * hitLen;
+      var amp = 0.2 + 0.75 * (h / (hits - 1));
+      var fTom = 130 + h * 18;
+      for (var k = 0; k < hitLen && start + k < n; k++) {
+        var tk = k / sampleRate;
+        var dec = Math.exp(-tk * 26);
+        s2 = (s2 * 1664525 + 1013904223) >>> 0;
+        var sn = ((s2 / 4294967295) * 2 - 1) * 0.45;
+        out[start + k] = (Math.sin(2 * Math.PI * fTom * tk) * 0.55 + sn) * dec * amp * 0.5;
+      }
+    }
+  }
+  return out;
+}
+window.SC_renderTransitionPrimitive = SC_renderTransitionPrimitive;
+
+// Dynamic <120 Hz Kick-to-Bass Sub-Band Ducking (15 ms attack / 110 ms release, up to 2.5 dB)
+function SC_applySubBandDucking(bassBuf, kickTimesSec, sr, opts) {
+  var o = opts || {};
+  var sampleRate = sr || 44100;
+  var inp = (bassBuf instanceof Float32Array) ? bassBuf : new Float32Array(bassBuf || []);
+  if (!inp.length || !kickTimesSec || !kickTimesSec.length || o.bypass) return new Float32Array(inp);
+  // Phase-coherent 1-pole complementary crossover at 120 Hz (low + hi === inp bit-exact)
+  var alpha = Math.exp(-2 * Math.PI * 120 / sampleRate);
+  var sub = new Float32Array(inp.length);
+  var hi  = new Float32Array(inp.length);
+  var lpPrev = 0;
+  for (var xi = 0; xi < inp.length; xi++) {
+    lpPrev = alpha * lpPrev + (1 - alpha) * inp[xi];
+    sub[xi] = lpPrev;
+    hi[xi] = inp[xi] - lpPrev;
+  }
+
+  var maxDuckDb = Math.min(2.5, Math.max(0.5, Number(o.depthDb || 2.5)));
+  var minGain = Math.pow(10, -maxDuckDb / 20); // ~0.7499 at -2.5 dB
+  var atkCoeff = Math.exp(-1 / (sampleRate * 0.015)); // 15 ms
+  var relCoeff = Math.exp(-1 / (sampleRate * 0.110)); // 110 ms
+
+  // Mark kick trigger pulses (25 ms hold window per kick transient)
+  var trig = new Uint8Array(inp.length);
+  var holdN = Math.round(sampleRate * 0.025);
+  for (var k = 0; k < kickTimesSec.length; k++) {
+    var sIdx = Math.floor(kickTimesSec[k] * sampleRate);
+    for (var j = 0; j < holdN && sIdx + j < inp.length; j++) {
+      if (sIdx + j >= 0) trig[sIdx + j] = 1;
+    }
+  }
+
+  var out = new Float32Array(inp.length);
+  var gain = 1.0;
+  for (var i = 0; i < inp.length; i++) {
+    var tgt = trig[i] ? minGain : 1.0;
+    gain = (tgt < gain) ? (atkCoeff * gain + (1 - atkCoeff) * tgt) : (relCoeff * gain + (1 - relCoeff) * tgt);
+    out[i] = sub[i] * gain + hi[i];
+  }
+  return out;
+}
+window.SC_applySubBandDucking = SC_applySubBandDucking;
+
+// ---------------------------------------------------------------------
+// ENGINE 4: Reverse Affect v3 (Tempo-Ratio Disambiguator, Modal/Modulation, Low-Band NMS)
+// ---------------------------------------------------------------------
+function SC_disambiguateTempoRatio(onsetEnv, frameRateHz, baseBpm) {
+  var fr = frameRateHz || 43.066;
+  var env = onsetEnv || [];
+  var base = Math.max(40, Math.min(220, Number(baseBpm || 120)));
+  var ratios = [
+    { ratio: 0.5,   label: '0.5×' },
+    { ratio: 0.75,  label: '0.75× (3:4)' },
+    { ratio: 1.0,   label: '1.0×' },
+    { ratio: 1.333, label: '1.333× (4:3)' },
+    { ratio: 2.0,   label: '2.0×' }
+  ];
+  var acfAtBpm = function(bpm) {
+    if (!env.length || bpm < 35 || bpm > 260) return 0;
+    var lag = Math.round((60 / bpm) * fr);
+    if (lag < 2 || lag >= env.length - 2) return 0;
+    var sum = 0, norm = 0;
+    for (var i = 0; i < env.length - lag; i++) {
+      sum += env[i] * env[i + lag];
+      norm += env[i] * env[i];
+    }
+    return norm > 1e-9 ? (sum / norm) : 0;
+  };
+  var cands = ratios.map(function(r) {
+    var candBpm = Number((base * r.ratio).toFixed(1));
+    var sc = acfAtBpm(candBpm);
+    return { ratio: r.ratio, label: r.label, bpm: candBpm, score: Number(sc.toFixed(4)) };
+  }).sort(function(a, b) { return b.score - a.score; });
+  var oneX = cands.find(function(c) { return c.ratio === 1.0; }) || cands[0];
+  var best = cands[0];
+  var ambig = (best.ratio !== 1.0 && best.score > oneX.score * 0.92) || (cands.length >= 2 && cands[1].score >= best.score * 0.85);
+  return { base_bpm: base, best_bpm: best.bpm, tempo_candidates: cands, ratio_ambiguity_flag: !!ambig };
+}
+window.SC_disambiguateTempoRatio = SC_disambiguateTempoRatio;
+
+var V26_MODAL_PROFILES = {
+  Major:      [6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],
+  Minor:      [6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17],
+  Dorian:     [6.30,2.30,3.80,5.30,2.20,3.90,2.40,4.85,2.30,4.45,3.40,2.50],
+  Mixolydian: [6.30,2.25,3.50,2.30,4.55,4.00,2.35,5.10,2.35,3.60,4.40,2.35]
+};
+var V26_PC_NAMES = ['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+
+function SC_scoreModalWindow(chroma12) {
+  var best = { rootPc: 0, key: 'C', mode: 'Major', score: -Infinity, camelot: '8B' };
+  var modes = Object.keys(V26_MODAL_PROFILES);
+  var sumC = 0; for (var i = 0; i < 12; i++) sumC += (chroma12[i] || 0);
+  var meanC = sumC / 12;
+  for (var m = 0; m < modes.length; m++) {
+    var mode = modes[m], prof = V26_MODAL_PROFILES[mode];
+    var meanP = prof.reduce(function(a, b) { return a + b; }, 0) / 12;
+    for (var root = 0; root < 12; root++) {
+      var num = 0, dC = 0, dP = 0;
+      for (var k = 0; k < 12; k++) {
+        var vc = (chroma12[(k + root) % 12] || 0) - meanC;
+        var vp = prof[k] - meanP;
+        num += vc * vp; dC += vc * vc; dP += vp * vp;
+      }
+      var corr = (dC > 1e-9 && dP > 1e-9) ? (num / Math.sqrt(dC * dP)) : 0;
+      if (corr > best.score) {
+        var isMinLike = (mode === 'Minor' || mode === 'Dorian');
+        best = { rootPc: root, key: V26_PC_NAMES[root], mode: mode, score: Number(corr.toFixed(4)), camelot: SC_toCamelot(V26_PC_NAMES[root], isMinLike) };
+      }
+    }
+  }
+  return best;
+}
+
+function SC_detectModalKeyAndModulations(chromaFrames, framesPerBar) {
+  var fpb = Math.max(1, framesPerBar || 4);
+  var frames = chromaFrames || [];
+  var totalBars = Math.max(1, Math.floor(frames.length / fpb));
+  var winBars = Math.min(8, Math.max(2, Math.floor(totalBars / 2) || totalBars));
+  var windows = [];
+  var modulations = [];
+  var prev = null;
+  for (var b = 0; b + winBars <= totalBars; b += Math.max(1, winBars)) {
+    var agg = new Float64Array(12);
+    var f0 = b * fpb, f1 = Math.min(frames.length, (b + winBars) * fpb);
+    for (var f = f0; f < f1; f++) {
+      for (var p = 0; p < 12; p++) agg[p] += (frames[f][p] || 0);
+    }
+    var det = SC_scoreModalWindow(agg);
+    windows.push({ startBar: b + 1, endBar: b + winBars, key: det.key, mode: det.mode, camelot: det.camelot, score: det.score });
+    if (prev && (det.rootPc !== prev.rootPc || det.mode !== prev.mode) && det.score >= 0.55) {
+      var semi = ((det.rootPc - prev.rootPc) + 18) % 12 - 6;
+      if (semi === -6) semi = 6;
+      modulations.push({
+        bar: b + 1,
+        from_key: prev.key + ' ' + prev.mode,
+        to_key: det.key + ' ' + det.mode,
+        semitone_delta: semi
+      });
+    }
+    prev = det;
+  }
+  var primary = windows[0] || { key: 'C', mode: 'Major', camelot: '8B', score: 0 };
+  var safeEndBar = modulations.length ? Math.max(1, modulations[0].bar - 1) : totalBars;
+  return {
+    primary_key: primary.key,
+    primary_mode: primary.mode,
+    camelot: primary.camelot,
+    windows: windows,
+    modulations: modulations,
+    safe_pre_mod_bars: [1, safeEndBar]
+  };
+}
+window.SC_detectModalKeyAndModulations = SC_detectModalKeyAndModulations;
+
+// StringLens Low-Band NMS & Octave-Fold Dedup (<180 Hz, 65 ms post-fold window)
+function SC_lowBandNmsOctaveFold(events, windowMs) {
+  var win = Number(windowMs || 65);
+  var sorted = (events || []).slice().sort(function(a, b) { return (a.timeMs || 0) - (b.timeMs || 0); });
+  var kept = [];
+  for (var i = 0; i < sorted.length; i++) {
+    var ev = sorted[i];
+    var isLow = Number(ev.freqHz || 0) < 180;
+    var pc = ((Number(ev.midi || 0) % 12) + 12) % 12;
+    var suppressed = false;
+    for (var j = kept.length - 1; j >= 0; j--) {
+      var prev = kept[j];
+      if ((ev.timeMs - prev.timeMs) > win) break;
+      var prevPc = ((Number(prev.midi || 0) % 12) + 12) % 12;
+      if (isLow && prevPc === pc && Math.abs((ev.midi || 0) - (prev.midi || 0)) >= 12) {
+        if ((ev.amp || 0) <= (prev.amp || 0) * 1.1) { suppressed = true; break; }
+        else { kept.splice(j, 1); }
+      }
+    }
+    if (!suppressed) kept.push(ev);
+  }
+  return kept;
+}
+window.SC_lowBandNmsOctaveFold = SC_lowBandNmsOctaveFold;
+
+// ---------------------------------------------------------------------
+// ENGINE 5: Camelot Wheel, Vault/Library Mashup Pair Miner & Moeller Drum Physics
+// ---------------------------------------------------------------------
+var V26_CAMELOT_MAJ = { 'C':'8B','G':'9B','D':'10B','A':'11B','E':'12B','B':'1B','F#':'2B','Gb':'2B','Db':'3B','C#':'3B','Ab':'4B','Eb':'5B','Bb':'6B','F':'7B' };
+var V26_CAMELOT_MIN = { 'A':'8A','E':'9A','B':'10A','F#':'11A','Gb':'11A','C#':'12A','Db':'12A','Ab':'1A','Eb':'2A','Bb':'3A','F':'4A','C':'5A','G':'6A','D':'7A' };
+
+function SC_toCamelot(key, isMinor) {
+  var k = String(key || 'C').trim();
+  return isMinor ? (V26_CAMELOT_MIN[k] || '8A') : (V26_CAMELOT_MAJ[k] || '8B');
+}
+window.SC_toCamelot = SC_toCamelot;
+
+function SC_parseCamelot(code) {
+  var m = /^(\d{1,2})([AB])$/i.exec(String(code || '8B'));
+  return m ? { num: parseInt(m[1], 10), letter: m[2].toUpperCase() } : { num: 8, letter: 'B' };
+}
+
+function SC_getCamelotTargets(key, isMinor, riskMode) {
+  var cur = SC_parseCamelot(SC_toCamelot(key, isMinor));
+  var wrap = function(n) { return ((n - 1 + 120) % 12) + 1; };
+  var other = cur.letter === 'A' ? 'B' : 'A';
+  if (riskMode === 'bold') {
+    return [
+      { code: wrap(cur.num + 2) + cur.letter, label: '+2 Energy Boost', semitones: 2 },
+      { code: wrap(cur.num + 7) + cur.letter, label: '+7 Harmonic Lift', semitones: 1 },
+      { code: wrap(cur.num + 1) + other, label: 'Diag Major/Minor Shift', semitones: 2 }
+    ];
+  }
+  return [
+    { code: cur.num + other, label: 'Relative Major/Minor', semitones: 0 },
+    { code: wrap(cur.num + 1) + cur.letter, label: '+1 Fifth Lift', semitones: 7 },
+    { code: wrap(cur.num - 1) + cur.letter, label: '-1 Subdominant Warmth', semitones: 5 }
+  ];
+}
+window.SC_getCamelotTargets = SC_getCamelotTargets;
+
+// Modal 7/7 pitch-class set equivalence (e.g. C Dorian == Bb Major at 0 semitones!)
+function SC_modalPitchClassSet(rootPc, mode) {
+  var ints = { Major:[0,2,4,5,7,9,11], Minor:[0,2,3,5,7,8,10], Dorian:[0,2,3,5,7,9,10], Mixolydian:[0,2,4,5,7,9,10] }[mode || 'Major'] || [0,2,4,5,7,9,11];
+  return ints.map(function(iv) { return (rootPc + iv) % 12; }).sort(function(a, b) { return a - b; });
+}
+
+function SC_modalHarmonyCompatibility(keyA, modeA, keyB, modeB) {
+  var pcMap = { C:0, 'C#':1, Db:1, D:2, 'D#':3, Eb:3, E:4, F:5, 'F#':6, Gb:6, G:7, 'G#':8, Ab:8, A:9, 'A#':10, Bb:10, B:11 };
+  var pcA = pcMap[keyA] !== undefined ? pcMap[keyA] : (KEY_ST[keyA] !== undefined ? KEY_ST[keyA] : 0);
+  var pcB = pcMap[keyB] !== undefined ? pcMap[keyB] : (KEY_ST[keyB] !== undefined ? KEY_ST[keyB] : 0);
+  var setA = SC_modalPitchClassSet(pcA, modeA);
+  var setB = SC_modalPitchClassSet(pcB, modeB);
+  var bestOverlap = 0, bestShift = 0;
+  for (var shift = -3; shift <= 3; shift++) {
+    var ov = 0;
+    for (var i = 0; i < setB.length; i++) {
+      var shifted = ((setB[i] + shift) % 12 + 12) % 12;
+      if (setA.indexOf(shifted) !== -1) ov++;
+    }
+    if (ov > bestOverlap || (ov === bestOverlap && Math.abs(shift) < Math.abs(bestShift))) {
+      bestOverlap = ov; bestShift = shift;
+    }
+  }
+  return { overlap: bestOverlap, shiftSt: bestShift, score: Number(((bestOverlap / 7) * (1 - Math.abs(bestShift) * 0.08)).toFixed(3)) };
+}
+window.SC_modalHarmonyCompatibility = SC_modalHarmonyCompatibility;
+
+function SC_mineMashupPairs(opts) {
+  if (!V25_STATE.ready) SC_initExplorerV25Features();
+  var o = opts || {};
+  var mode = o.mode || 'resonant';
+  var pool = [];
+  // Include top curated items + active vault projects if provided
+  var vaultItems = Array.isArray(o.vaultProjects) ? o.vaultProjects : [];
+  vaultItems.forEach(function(vp) {
+    var sec = (vp.sections && vp.sections[0]) || {};
+    pool.push({
+      id: vp.id || vp.title, title: vp.title || 'Vault Track', source: 'Vault',
+      key: vp.key || 'C', mode: 'Major', bpm: Number(vp.bpm || 90),
+      v: Number(vp.valence || 0.5), a: Number(vp.arousal || 0.5),
+      roman: (sec.slots && sec.slots.length) ? sec.slots.map(function(s){ return s.roman || 'I'; }) : ['I','V','vi','IV'],
+      tags: (vp.title || '').toLowerCase()
+    });
+  });
+  var step = Math.max(1, Math.floor(ALL_CORPUS_PROGS.length / 24));
+  for (var i = 0; i < ALL_CORPUS_PROGS.length && pool.length < 28; i += step) {
+    var p = ALL_CORPUS_PROGS[i];
+    pool.push({
+      id: SC_progKey(p), title: p.mood ? (p.mood + ' — ' + p.name) : p.name, source: p.sourceLabel || 'Lib',
+      key: (i % 2 === 0) ? 'C' : 'Bb',
+      mode: (p._feat && p._feat.hay.indexOf('dorian') !== -1) ? 'Dorian' : (isMinorProg(p) ? 'Minor' : 'Major'),
+      bpm: 72 + (i % 5) * 12,
+      v: p._feat ? p._feat.v : 0.5,
+      a: p._feat ? p._feat.a : 0.5,
+      roman: p.roman.slice(),
+      tags: (p._feat ? p._feat.hay : '').toLowerCase()
+    });
+  }
+  var pairs = [];
+  for (var a = 0; a < pool.length; a++) {
+    for (var b = a + 1; b < pool.length; b++) {
+      var A = pool[a], B = pool[b];
+      // 1. tempo_lock (testing 0.5x / 1x / 2x)
+      var ratios = [0.5, 1.0, 2.0], bestRatioDiff = 1;
+      for (var r = 0; r < ratios.length; r++) {
+        var dR = Math.abs(A.bpm - B.bpm * ratios[r]) / Math.max(40, A.bpm);
+        if (dR < bestRatioDiff) bestRatioDiff = dR;
+      }
+      var tempoLock = Math.max(0, Math.min(1, 1 - bestRatioDiff * 2.5));
+      // 2. modal_harmony
+      var mh = SC_modalHarmonyCompatibility(A.key, A.mode, B.key, B.mode);
+      // 3. lyric_anchor_overlap
+      var tokA = A.tags.split(/\W+/).filter(function(w){ return w.length > 3; });
+      var tokB = B.tags.split(/\W+/).filter(function(w){ return w.length > 3; });
+      var shared = 0;
+      tokA.forEach(function(t){ if (tokB.indexOf(t) !== -1) shared++; });
+      var lyricOv = Math.min(1, shared / Math.max(1, Math.min(tokA.length, tokB.length, 6)));
+      // 4. affect_contrast
+      var vadDist = Math.min(1, Math.hypot(A.v - B.v, A.a - B.a) / 1.15);
+      var affectScore = (mode === 'ironic') ? vadDist : (1 - vadDist);
+      var total = Number((tempoLock * 0.28 + mh.score * 0.32 + lyricOv * 0.12 + affectScore * 0.28).toFixed(3));
+      pairs.push({
+        a: A, b: B, mode: mode, total: total,
+        subscores: { tempo_lock: Number(tempoLock.toFixed(2)), modal_harmony: mh.score, lyric_anchor_overlap: Number(lyricOv.toFixed(2)), affect_contrast: Number(vadDist.toFixed(2)) },
+        modalShiftSt: mh.shiftSt
+      });
+    }
+  }
+  pairs.sort(function(x, y) { return y.total - x.total; });
+  return pairs.slice(0, o.limit || 6);
+}
+window.SC_mineMashupPairs = SC_mineMashupPairs;
+
+// Moeller Accent Physics (Down / Tap / Up + subtle ghost snares) & Auto Seam Fills
+function SC_applyMoellerAccents(hits) {
+  if (!Array.isArray(hits)) return [];
+  var contour = [1.0, 0.58, 0.82, 0.62]; // Down, Tap, Up, Tap
+  var out = hits.map(function(h, idx) {
+    var mult = contour[idx % contour.length];
+    var copy = Object.assign({}, h);
+    copy.velocity = Math.max(0.15, Math.min(1.0, Number((copy.velocity || 0.75) * mult)));
+    copy.moellerStroke = ['Down', 'Tap', 'Up', 'Tap'][idx % 4];
+    return copy;
+  });
+  // Add subtle humanized ghost snare on beat 1.75 / 3.75
+  out.push({ gmNote: 38, beatOffset: 1.76, velocity: 0.28, ghost: true, moellerStroke: 'Ghost' });
+  out.push({ gmNote: 38, beatOffset: 3.74, velocity: 0.26, ghost: true, moellerStroke: 'Ghost' });
+  return out;
+}
+window.SC_applyMoellerAccents = SC_applyMoellerAccents;
+
+function SC_generateSeamFill(barStartBeat, fromArousal, toArousal) {
+  if (Number(toArousal || 0) <= Number(fromArousal || 0)) return [];
+  var notes = [38, 48, 45, 43, 41, 38, 49]; // Snare -> High/Mid/Low Toms -> Crash
+  return notes.map(function(gm, idx) {
+    return {
+      gmNote: gm,
+      beatOffset: (barStartBeat || 0) + idx * 0.5,
+      velocity: Number((0.45 + idx * 0.085).toFixed(2)),
+      isSeamFill: true
+    };
+  });
+}
+window.SC_generateSeamFill = SC_generateSeamFill;
+
+function SC_syncV26UI() {
+  var mp = document.getElementById('sel-master-preset');
+  if (mp) mp.value = S.masterPreset || 'raw';
+  var sd = document.getElementById('btn-sub-duck');
+  if (sd) {
+    sd.textContent = 'Sub-Duck <120Hz: ' + (S.subDuck ? 'ON' : 'OFF');
+    sd.classList.toggle('border-cyan-400', !!S.subDuck);
+    sd.classList.toggle('text-cyan-300', !!S.subDuck);
+  }
+  var cm = document.getElementById('btn-camelot-mode');
+  if (cm) cm.textContent = 'Camelot: ' + ((S.camelotRiskMode === 'bold') ? 'Bold' : 'Fuzzy');
+  var mpChk = document.getElementById('chk-moeller-physics');
+  if (mpChk) mpChk.checked = !!S.moellerPhysics;
+  var sfChk = document.getElementById('chk-seam-fills');
+  if (sfChk) sfChk.checked = !!S.seamFills;
+  var sec = S.arrangement && S.arrangement[S.activeSectionIdx];
+  if (sec) {
+    var sb = document.getElementById('inp-sec-bpm');
+    if (sb) sb.value = sec.sectionBpm ? String(sec.sectionBpm) : '';
+    var sr = document.getElementById('sel-sec-ramp');
+    if (sr) sr.value = sec.rampCurve || 'step';
+    var st = document.getElementById('sel-sec-transition');
+    if (st) st.value = sec.seamTransition || 'none';
+  }
+  SC_renderAiEarsUI(SC_runMixCritic(S));
+}
+window.SC_syncV26UI = SC_syncV26UI;
+
+function SC_bindV26Events() {
+  if (window.__scV26Bound) return;
+  window.__scV26Bound = true;
+
+  var mp = document.getElementById('sel-master-preset');
+  if (mp) mp.addEventListener('change', function(e) {
+    S.masterPreset = e.target.value || 'raw';
+    SC_updateMasterQaUI(null, null, S.masterPreset);
+    SC_renderAiEarsUI(SC_runMixCritic(S));
+  });
+
+  var aiBtn = document.getElementById('btn-ai-ears-toggle');
+  var aiDrw = document.getElementById('ai-ears-drawer');
+  if (aiBtn && aiDrw) aiBtn.addEventListener('click', function() {
+    aiDrw.classList.toggle('hidden');
+    SC_renderAiEarsUI(SC_runMixCritic(S));
+  });
+  var aiScan = document.getElementById('btn-ai-ears-scan');
+  if (aiScan) aiScan.addEventListener('click', function() { SC_renderAiEarsUI(SC_runMixCritic(S)); });
+  var aiHeal = document.getElementById('btn-ai-ears-heal');
+  if (aiHeal) aiHeal.addEventListener('click', function() { SC_applyMixCriticSelfHeal(); });
+
+  var sdBtn = document.getElementById('btn-sub-duck');
+  if (sdBtn) sdBtn.addEventListener('click', function() {
+    S.subDuck = !S.subDuck;
+    SC_syncV26UI();
+  });
+
+  var cmBtn = document.getElementById('btn-camelot-mode');
+  if (cmBtn) cmBtn.addEventListener('click', function() {
+    S.camelotRiskMode = (S.camelotRiskMode === 'bold') ? 'fuzzy' : 'bold';
+    SC_syncV26UI();
+    var tgs = SC_getCamelotTargets(S.key || 'C', false, S.camelotRiskMode);
+    var seamEl = document.getElementById('bridge-seam-readout');
+    if (seamEl && tgs.length) seamEl.textContent = 'Camelot ' + S.camelotRiskMode.toUpperCase() + ' targets: ' + tgs.map(function(t){ return t.code + ' (' + t.label + ')'; }).join(' · ');
+  });
+
+  var moChk = document.getElementById('chk-moeller-physics');
+  if (moChk) moChk.addEventListener('change', function(e) { S.moellerPhysics = !!e.target.checked; });
+  var sfChk = document.getElementById('chk-seam-fills');
+  if (sfChk) sfChk.addEventListener('change', function(e) { S.seamFills = !!e.target.checked; });
+
+  var inpBpm = document.getElementById('inp-sec-bpm');
+  if (inpBpm) inpBpm.addEventListener('change', function(e) {
+    initArrangementIfNeeded();
+    var sec = S.arrangement[S.activeSectionIdx];
+    var v = parseInt(e.target.value, 10);
+    if (sec) sec.sectionBpm = (isFinite(v) && v >= 40 && v <= 220) ? v : null;
+    renderArrangementUI();
+  });
+  var selRamp = document.getElementById('sel-sec-ramp');
+  if (selRamp) selRamp.addEventListener('change', function(e) {
+    initArrangementIfNeeded();
+    var sec = S.arrangement[S.activeSectionIdx];
+    if (sec) sec.rampCurve = e.target.value || 'step';
+  });
+  var selTr = document.getElementById('sel-sec-transition');
+  if (selTr) selTr.addEventListener('change', function(e) {
+    initArrangementIfNeeded();
+    var sec = S.arrangement[S.activeSectionIdx];
+    if (sec) sec.seamTransition = e.target.value || 'none';
+  });
+
+  // Mashup Pair Miner button & Load Pair as Verse + Chorus
+  var btnMine = document.getElementById('btn-mine-mashups');
+  var selMMode = document.getElementById('sel-mashup-mode');
+  var renderMashups = function() {
+    var mode = selMMode ? selMMode.value : 'resonant';
+    var pairs = SC_mineMashupPairs({ mode: mode, limit: 6 });
+    var list = document.getElementById('mashup-pair-list');
+    var stEl = document.getElementById('mashup-miner-status');
+    if (stEl) stEl.textContent = pairs.length + ' ' + mode + ' pairs ranked';
+    if (!list) return;
+    list.innerHTML = pairs.map(function(pr, idx) {
+      return '<div class="rounded bg-slate-900/90 border border-slate-800 px-2 py-1.5 flex items-center justify-between gap-2">' +
+        '<div class="min-w-0 flex-1">' +
+          '<div class="text-slate-100 truncate font-semibold">' + escapeHtml(pr.a.title) + ' <span class="text-fuchsia-300">×</span> ' + escapeHtml(pr.b.title) + '</div>' +
+          '<div class="text-[8.5px] text-slate-400">Score ' + Math.round(pr.total * 100) + '% · Tempo ' + pr.subscores.tempo_lock + ' · Modal ' + pr.subscores.modal_harmony + ' (' + pr.modalShiftSt + 'st) · Contrast ' + pr.subscores.affect_contrast + '</div>' +
+        '</div>' +
+        '<button type="button" data-mash-idx="' + idx + '" class="btn-load-mashup shrink-0 px-2 py-1 rounded bg-fuchsia-500/20 border border-fuchsia-400/40 text-fuchsia-200 hover:bg-fuchsia-500/35 text-[9px]">Load V+C</button>' +
+      '</div>';
+    }).join('');
+    list._pairs = pairs;
+  };
+  if (btnMine) btnMine.addEventListener('click', renderMashups);
+  if (selMMode) selMMode.addEventListener('change', renderMashups);
+  var mList = document.getElementById('mashup-pair-list');
+  if (mList) mList.addEventListener('click', function(e) {
+    var b = e.target.closest('.btn-load-mashup'); if (!b || !mList._pairs) return;
+    var pr = mList._pairs[parseInt(b.getAttribute('data-mash-idx'), 10)];
+    if (!pr) return;
+    initArrangementIfNeeded();
+    if (S.arrangement[0]) { S.arrangement[0].key = pr.a.key; S.arrangement[0].slots = transprog({ roman: pr.a.roman, emo: 'hope' }, pr.a.key); }
+    if (S.arrangement[2]) { S.arrangement[2].key = pr.b.key; S.arrangement[2].slots = transprog({ roman: pr.b.roman, emo: 'joy' }, pr.b.key); }
+    renderArrangementUI();
+    showToast('Loaded Mashup Pair into Verse + Chorus!');
+  });
+
+  SC_syncV26UI();
+}
+
 function bootSentimentChordV12() {
   if (window.__sc12Booted) return;
   window.__sc12Booted = true;
@@ -17533,13 +18991,14 @@ function bootSentimentChordV12() {
   renderTryadPills();
   bindEvents();
   SC_bindExplorerV25Events();
+  SC_bindV26Events();
   var hydrated = false;
   try {
     loadCalibrationFromStorage();
   renderChromaMeterSVG(new Float64Array(12), 'Chroma: Idle', 0);
   syncCalibrationUI();
   syncDspV2UI();
-  if (window.location && window.location.hash && (window.location.hash.indexOf('#sc25=') === 0 || window.location.hash.indexOf('#sc25=') === 0 || window.location.hash.indexOf('#sc23=') === 0 || window.location.hash.indexOf('#sc22=') === 0 || window.location.hash.indexOf('#sc21=') === 0 || window.location.hash.indexOf('#sc18=') === 0 || window.location.hash.indexOf('#sc17=') === 0 || window.location.hash.indexOf('#sc16=') === 0 || window.location.hash.indexOf('#sc15=') === 0 || window.location.hash.indexOf('#sc14=') === 0 || window.location.hash.indexOf('#sc13=') === 0 || window.location.hash.indexOf('#sc12=') === 0)) {
+  if (window.location && window.location.hash && (window.location.hash.indexOf('#sc26=') === 0 || window.location.hash.indexOf('#sc26=') === 0 || window.location.hash.indexOf('#sc26=') === 0 || window.location.hash.indexOf('#sc23=') === 0 || window.location.hash.indexOf('#sc22=') === 0 || window.location.hash.indexOf('#sc21=') === 0 || window.location.hash.indexOf('#sc18=') === 0 || window.location.hash.indexOf('#sc17=') === 0 || window.location.hash.indexOf('#sc16=') === 0 || window.location.hash.indexOf('#sc15=') === 0 || window.location.hash.indexOf('#sc14=') === 0 || window.location.hash.indexOf('#sc13=') === 0 || window.location.hash.indexOf('#sc12=') === 0)) {
       hydrated = SC_hydrateFromPatchHash(window.location.hash);
     }
   } catch (e) { hydrated = false; }

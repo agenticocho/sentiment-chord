@@ -1,0 +1,7 @@
+SentimentChord data pack v1.0.0 includes material derived from:
+- AHM-EmoChord by JinlanZhao — MIT License (Copyright (c) 2026 JinlanZhao)
+- chordz by Michael Eichenseer — MIT License (Copyright (c) 2026 Michael Eichenseer)
+- tryad by Ryan Polasky — MIT License (Copyright (c) 2026 Ryan Polasky)
+- Music2Emotion (AMAAI Lab) — MIT License (Copyright (c) 2025 The Audio, Music, and AI (AMAAI) Lab)
+- GoEmotions dataset by Google Research (via Hugging Face mirror) — Apache License 2.0
+Full licence texts are in each upstream repository. This pack ships distilled/transformed data only.
